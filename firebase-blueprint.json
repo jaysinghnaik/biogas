@@ -1,0 +1,66 @@
+{
+  "entities": {
+    "households": {
+      "title": "Households",
+      "description": "Registered farmer households in Vidarbha villages",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "villageId": { "type": "string" },
+        "headName": { "type": "string" },
+        "contactNumber": { "type": "string" },
+        "address": { "type": "string" },
+        "householdSize": { "type": "number" },
+        "headAadhaarLast4": { "type": "string" },
+        "shgGroup": { "type": "string" },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["id", "villageId", "headName", "contactNumber"]
+    },
+    "animals": {
+      "title": "Livestock Animals",
+      "description": "Cattle and Buffalo registered with ear tags and lactation status",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "householdId": { "type": "string" },
+        "villageId": { "type": "string" },
+        "species": { "type": "string" },
+        "sex": { "type": "string" },
+        "breed": { "type": "string" },
+        "ageYears": { "type": "number" },
+        "ageMonths": { "type": "number" },
+        "tagNumber": { "type": "string" },
+        "nickname": { "type": "string" },
+        "lactationStatus": { "type": "string" }
+      },
+      "required": ["id", "householdId", "villageId", "species", "sex", "breed"]
+    },
+    "villages": {
+      "title": "Villages",
+      "description": "Panchayat villages in Vidarbha region",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "taluka": { "type": "string" },
+        "district": { "type": "string" }
+      },
+      "required": ["id", "name", "taluka", "district"]
+    },
+    "dungProcurementLogs": {
+      "title": "Dung Procurement Records",
+      "description": "Daily bio-energy dung collection records for community biogas plants",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "householdId": { "type": "string" },
+        "quantityKg": { "type": "number" },
+        "date": { "type": "string" }
+      },
+      "required": ["id", "householdId", "quantityKg", "date"]
+    }
+  }
+}

@@ -1,0 +1,9 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Pashudhan Vidarbha Livestock & Biogas Platform Firestore Rules
+    match /{document=**} {
+      allow read, write: if true;
+    }
+  }
+}
