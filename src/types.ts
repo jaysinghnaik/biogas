@@ -297,6 +297,7 @@ export interface DungProcurementRecord {
   ratePerKg: number; // e.g. Rs 1.50 - 2.50 per kg
   totalAmount: number;
   moistureGrade: 'OPTIMAL_MOIST' | 'DRY_MIXED' | 'WATERLOGGED';
+  qualityScore?: number; // 1 (Red/Poor) to 5 (Green/Optimal)
   foreignMatterPercent: number; // straw, stones, soil %
   acceptanceStatus: 'ACCEPTED' | 'ACCEPTED_WITH_DEDUCTION' | 'REJECTED';
   plantId: string;
@@ -318,6 +319,7 @@ export interface MilkProcurementRecord {
   ratePerLiter: number;
   totalAmount: number;
   qualityStatus: 'EXCELLENT' | 'STANDARD' | 'LOW_FAT_WARNING' | 'SOUR_REJECTED';
+  qualityScore?: number; // 1 (Red/Poor) to 5 (Green/Premium)
   dairyCenterName: string;
   receivedBy: string;
 }

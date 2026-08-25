@@ -63,9 +63,6 @@ export const Navbar: React.FC<NavbarProps> = ({
                   <span className="font-extrabold text-sm sm:text-base tracking-tight text-white">
                     Urjagram
                   </span>
-                  <span className="bg-teal-500/20 text-teal-300 text-[10px] px-1.5 py-0.2 rounded font-bold border border-teal-500/40">
-                    Vidarbha
-                  </span>
                 </div>
                 <p className="text-[10px] text-slate-400 hidden sm:block">
                   Urjasakhi Field Desk • GOBARdhan Biogas • Livestock Registry

@@ -138,9 +138,6 @@ export const Sidebar: React.FC<SidebarProps> = ({
             <div>
               <div className="flex items-center space-x-1.5">
                 <span className="font-extrabold text-white text-base tracking-tight">Urjagram</span>
-                <span className="text-[10px] bg-teal-500/20 text-teal-300 font-bold px-1.5 py-0.2 rounded border border-teal-500/40">
-                  Vidarbha
-                </span>
               </div>
               <p className="text-[11px] text-slate-400">Biogas & Livestock Portal</p>
             </div>
