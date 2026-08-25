@@ -1,14 +1,24 @@
 import { initializeApp, getApps, getApp } from 'firebase/app';
-import { getFirestore, Firestore } from 'firebase/firestore';
+import { initializeFirestore, getFirestore, Firestore } from 'firebase/firestore';
 import { getAuth, signInAnonymously, Auth } from 'firebase/auth';
 import firebaseConfig from '../../firebase-applet-config.json';
 
 const app = !getApps().length ? initializeApp(firebaseConfig) : getApp();
 
-// Target database ID specified in config if present
-export const db: Firestore = firebaseConfig.firestoreDatabaseId
-  ? getFirestore(app, firebaseConfig.firestoreDatabaseId)
-  : getFirestore(app);
+// Target database ID specified in config if present with resilient long polling settings for iframe/container environments
+export const db: Firestore = (() => {
+  try {
+    const dbId = firebaseConfig.firestoreDatabaseId || undefined;
+    return initializeFirestore(app, {
+      experimentalAutoDetectLongPolling: true,
+      ignoreUndefinedProperties: true
+    }, dbId);
+  } catch {
+    return firebaseConfig.firestoreDatabaseId 
+      ? getFirestore(app, firebaseConfig.firestoreDatabaseId)
+      : getFirestore(app);
+  }
+})();
 
 export const auth: Auth = getAuth(app);
 
@@ -20,7 +30,7 @@ export async function ensureFirebaseAuth(): Promise<void> {
     }
   } catch (err: any) {
     // If anonymous auth is not enabled in Firebase Console (auth/admin-restricted-operation),
-    // Firestore rules (allow read, write: if true) still permit database access seamlessly.
+    // Firestore rules permit database access seamlessly.
     if (err?.code !== 'auth/admin-restricted-operation') {
       console.debug('Firebase auth notice:', err?.message || err);
     }

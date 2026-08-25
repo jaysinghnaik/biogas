@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { 
   ShieldCheck, 
   MapPin, 
@@ -37,21 +37,35 @@ export const Navbar: React.FC<NavbarProps> = ({
   onToggleMobileSidebar,
   onOpenLoginModal
 }) => {
+  const [hasInteractedWithMenu, setHasInteractedWithMenu] = useState<boolean>(false);
+
+  const handleMobileMenuClick = () => {
+    setHasInteractedWithMenu(true);
+    onToggleMobileSidebar?.();
+  };
+
   return (
-    <header className="bg-slate-900 text-white shadow-xs sticky top-0 z-30 border-b border-slate-800">
+    <header className="bg-slate-900 text-white shadow-xs sticky top-0 z-30 border-b border-slate-800 relative">
       <div className="w-full px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-15">
           
           {/* Left: Mobile Sidebar Trigger + Logo */}
           <div className="flex items-center space-x-3">
             {onToggleMobileSidebar && (
-              <button
-                onClick={onToggleMobileSidebar}
-                className="lg:hidden p-2 rounded-xl text-slate-300 hover:text-white hover:bg-slate-800 border border-slate-700 transition cursor-pointer"
-                title="Toggle Sidebar Menu"
-              >
-                <Menu className="w-5 h-5" />
-              </button>
+              <div className="relative lg:hidden">
+                <button
+                  onClick={handleMobileMenuClick}
+                  className={`p-2 rounded-xl transition cursor-pointer flex items-center justify-center relative ${
+                    !hasInteractedWithMenu
+                      ? 'animate-zoom-in-out bg-teal-500 text-slate-950 font-black shadow-md border border-teal-300 z-20'
+                      : 'text-slate-300 hover:text-white hover:bg-slate-800 border border-slate-700'
+                  }`}
+                  title="Toggle Sidebar Menu"
+                  aria-label="Toggle navigation menu"
+                >
+                  <Menu className={`w-5 h-5 ${!hasInteractedWithMenu ? 'stroke-[2.5]' : ''}`} />
+                </button>
+              </div>
             )}
 
             <div className="flex items-center space-x-2.5">
@@ -123,3 +137,4 @@ export const Navbar: React.FC<NavbarProps> = ({
     </header>
   );
 };
+

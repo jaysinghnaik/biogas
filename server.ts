@@ -3,53 +3,42 @@ import path from 'path';
 import { createServer as createViteServer } from 'vite';
 import dotenv from 'dotenv';
 import { GoogleGenAI } from '@google/genai';
+import { 
+  INITIAL_VILLAGES, 
+  INITIAL_HOUSEHOLDS, 
+  INITIAL_ANIMALS, 
+  INITIAL_OBSERVATIONS, 
+  INITIAL_VET_FLAGS, 
+  INITIAL_MODEL_PARAMETERS,
+  INITIAL_DUNG_PROCUREMENT,
+  INITIAL_MILK_PROCUREMENT
+} from './src/services/seedData';
 
 dotenv.config();
 
 // In-memory data store with file persistence / fallback
 let dbState: any = null;
 
-async function getOrInitDbState() {
+function getOrInitDbState() {
   if (!dbState) {
-    // Dynamic import to load initial seed data
-    try {
-      const { 
-        INITIAL_VILLAGES, 
-        INITIAL_HOUSEHOLDS, 
-        INITIAL_ANIMALS, 
-        INITIAL_OBSERVATIONS, 
-        INITIAL_VET_FLAGS, 
-        INITIAL_MODEL_PARAMETERS 
-      } = await import('./src/services/seedData.ts');
-
-      dbState = {
-        villages: [...INITIAL_VILLAGES],
-        households: [...INITIAL_HOUSEHOLDS],
-        animals: [...INITIAL_ANIMALS],
-        observations: [...INITIAL_OBSERVATIONS],
-        vetFlags: [...INITIAL_VET_FLAGS],
-        modelParameters: [...INITIAL_MODEL_PARAMETERS],
-        auditLogs: [
-          {
-            timestamp: new Date().toISOString(),
-            action: 'SYSTEM_BOOT',
-            user: 'System',
-            details: 'Database initialized with Vidarbha village baseline records.'
-          }
-        ]
-      };
-    } catch (err) {
-      console.error('Failed to import seedData, initializing blank state:', err);
-      dbState = {
-        villages: [],
-        households: [],
-        animals: [],
-        observations: [],
-        vetFlags: [],
-        modelParameters: [],
-        auditLogs: []
-      };
-    }
+    dbState = {
+      villages: [...INITIAL_VILLAGES],
+      households: [...INITIAL_HOUSEHOLDS],
+      animals: [...INITIAL_ANIMALS],
+      observations: [...INITIAL_OBSERVATIONS],
+      vetFlags: [...INITIAL_VET_FLAGS],
+      modelParameters: [...INITIAL_MODEL_PARAMETERS],
+      dungProcurement: [...INITIAL_DUNG_PROCUREMENT],
+      milkProcurement: [...INITIAL_MILK_PROCUREMENT],
+      auditLogs: [
+        {
+          timestamp: new Date().toISOString(),
+          action: 'SYSTEM_BOOT',
+          user: 'System',
+          details: 'Database initialized with Vidarbha village baseline records.'
+        }
+      ]
+    };
   }
   return dbState;
 }
@@ -340,21 +329,17 @@ async function startServer() {
   });
 
   // Procurement Endpoints for Biogas & Dairy Operators
-  app.get('/api/procurement/dung', async (req, res) => {
-    const state = await getOrInitDbState();
-    if (!state.dungProcurement) {
-      const { INITIAL_DUNG_PROCUREMENT } = await import('./src/services/seedData.ts').catch(() => ({ INITIAL_DUNG_PROCUREMENT: [] }));
-      state.dungProcurement = INITIAL_DUNG_PROCUREMENT || [];
-    }
+  app.get('/api/procurement/dung', (req, res) => {
+    const state = getOrInitDbState();
     const villageId = req.query.villageId;
     if (villageId && villageId !== 'ALL') {
       return res.json(state.dungProcurement.filter((d: any) => d.villageId === villageId));
     }
-    res.json(state.dungProcurement);
+    res.json(state.dungProcurement || []);
   });
 
-  app.post('/api/procurement/dung', async (req, res) => {
-    const state = await getOrInitDbState();
+  app.post('/api/procurement/dung', (req, res) => {
+    const state = getOrInitDbState();
     if (!state.dungProcurement) state.dungProcurement = [];
     const newRecord = {
       ...req.body,
@@ -366,21 +351,17 @@ async function startServer() {
     res.status(201).json(newRecord);
   });
 
-  app.get('/api/procurement/milk', async (req, res) => {
-    const state = await getOrInitDbState();
-    if (!state.milkProcurement) {
-      const { INITIAL_MILK_PROCUREMENT } = await import('./src/services/seedData.ts').catch(() => ({ INITIAL_MILK_PROCUREMENT: [] }));
-      state.milkProcurement = INITIAL_MILK_PROCUREMENT || [];
-    }
+  app.get('/api/procurement/milk', (req, res) => {
+    const state = getOrInitDbState();
     const villageId = req.query.villageId;
     if (villageId && villageId !== 'ALL') {
       return res.json(state.milkProcurement.filter((m: any) => m.villageId === villageId));
     }
-    res.json(state.milkProcurement);
+    res.json(state.milkProcurement || []);
   });
 
-  app.post('/api/procurement/milk', async (req, res) => {
-    const state = await getOrInitDbState();
+  app.post('/api/procurement/milk', (req, res) => {
+    const state = getOrInitDbState();
     if (!state.milkProcurement) state.milkProcurement = [];
     const newRecord = {
       ...req.body,

@@ -1,1 +1,15 @@
 @import "tailwindcss";
+
+@keyframes menuPulseZoom {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.28);
+  }
+}
+
+.animate-zoom-in-out {
+  animation: menuPulseZoom 1.2s ease-in-out infinite;
+  transform-origin: center center;
+}
