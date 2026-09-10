@@ -9,7 +9,16 @@ export interface LocationPreset {
   longitude: number;
 }
 
+export const KATHABODI_LOCATION: LocationPreset = {
+  name: 'Kathabodi',
+  taluka: 'Katol',
+  district: 'Nagpur',
+  latitude: 21.1667,
+  longitude: 78.7167
+};
+
 export const VIDARBHA_LOCATIONS: LocationPreset[] = [
+  KATHABODI_LOCATION,
   { name: 'Pardi (Nagpur Rural)', taluka: 'Nagpur Rural', district: 'Nagpur', latitude: 21.1458, longitude: 79.0882 },
   { name: 'Khursapar', taluka: 'Katol', district: 'Nagpur', latitude: 21.2747, longitude: 78.5867 },
   { name: 'Mansar', taluka: 'Ramtek', district: 'Nagpur', latitude: 21.3986, longitude: 79.3297 },
@@ -204,4 +213,12 @@ export async function fetchLiveWeather(
     longitude: lon,
     fetchedAt: new Date().toISOString()
   };
+}
+
+/**
+ * Fetch live Open-Meteo weather specifically for Village Kathabodi (Katol, Nagpur)
+ * Coordinates: Lat 21.1667° N, Lon 78.7167° E
+ */
+export async function fetchKathabodiWeather(species: 'Cattle' | 'Buffalo' | 'Other' = 'Cattle'): Promise<WeatherData> {
+  return fetchLiveWeather(KATHABODI_LOCATION.latitude, KATHABODI_LOCATION.longitude, species, 'Kathabodi (Katol)');
 }

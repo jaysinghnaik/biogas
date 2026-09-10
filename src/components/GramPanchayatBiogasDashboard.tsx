@@ -34,7 +34,7 @@ import {
   WeatherData 
 } from '../types';
 import { calculateVillageBiogasFeasibility, BiogasSimulationInput } from '../services/biogasEngine';
-import { getTranslation } from '../services/translations';
+import { getTranslation, bText, tr, getWeatherConditionTranslation } from '../services/translations';
 import { getHeatStressDescription } from '../services/thiCalculator';
 
 interface GramPanchayatBiogasDashboardProps {
@@ -179,13 +179,13 @@ export const GramPanchayatBiogasDashboard: React.FC<GramPanchayatBiogasDashboard
           <div>
             <div className="flex flex-wrap items-center gap-2 mb-2">
               <span className="bg-amber-500 text-slate-950 font-extrabold text-xs px-2.5 py-0.5 rounded-full uppercase tracking-wider">
-                Gram Panchayat GOBARdhan Portal
+                {bText('Gram Panchayat GOBARdhan Portal', 'ग्रामपंचायत गोवर्धन पोर्टल', currentLang)}
               </span>
               <span className="bg-emerald-500/20 text-emerald-300 text-xs px-2.5 py-0.5 rounded-full font-semibold border border-emerald-500/30">
                 📍 {villageName}
               </span>
               <span className="bg-slate-800 text-slate-300 text-xs px-2 py-0.5 rounded-full">
-                {totalVillageAnimals} Live Cattle/Buffaloes
+                {totalVillageAnimals} {bText('Live Cattle/Buffaloes', 'पशुधन (गाई/म्हशी)', currentLang)}
               </span>
               <div className="flex items-center space-x-2 bg-slate-900/90 border border-amber-400/30 px-3 py-0.5 rounded-full text-xs text-amber-200">
                 <Calendar className="w-3.5 h-3.5 text-amber-400 shrink-0" />
@@ -197,18 +197,26 @@ export const GramPanchayatBiogasDashboard: React.FC<GramPanchayatBiogasDashboard
             </div>
 
             <h1 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
-              Can our village produce & sell enough cow dung for a piped biogas plant?
+              {bText(
+                'Can our village produce & sell enough cow dung for a piped biogas plant?',
+                'आपले गाव पाईप बायो गॅस प्रकल्पासाठी पुरेसे शेण पुरवू शकते का?',
+                currentLang
+              )}
             </h1>
             
             <p className="text-xs sm:text-sm text-slate-300 mt-2 max-w-3xl leading-relaxed">
-              Scientific feasibility & viability analysis for Gram Panchayat community biogas plant, evaluating daily cow dung supply, piped cooking fuel sufficiency, LPG cylinder substitution, and bio-slurry fertilizer revenue.
+              {bText(
+                'Scientific feasibility & viability analysis for Gram Panchayat community biogas plant, evaluating daily cow dung supply, piped cooking fuel sufficiency, LPG cylinder substitution, and bio-slurry fertilizer revenue.',
+                'ग्रामपंचायत सामुदायिक बायोगॅस प्रकल्पाचे वैज्ञानिक व्यवहार्यता व नफा विश्लेषण, दैनंदिन शेणखत पुरवठा, स्वयंपाकाचा गॅस, एलपीजी सिलिंडर बचत आणि सेंद्रिय स्लरी खत उत्पन्नाचा अंदाज.',
+                currentLang
+              )}
             </p>
           </div>
 
           {/* Viability Gauge Card */}
           <div className="bg-slate-900/80 p-5 rounded-2xl border border-slate-700/80 shadow-lg shrink-0 flex flex-col items-center text-center min-w-[240px]">
             <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">
-              Plant Viability Score
+              {bText('Plant Viability Score', 'प्रकल्प व्यवहार्यता गुण', currentLang)}
             </span>
             
             <div className="flex items-baseline space-x-1 my-1.5">
@@ -228,14 +236,14 @@ export const GramPanchayatBiogasDashboard: React.FC<GramPanchayatBiogasDashboard
                   : 'bg-red-500/20 text-red-300 border border-red-500/40'
             }`}>
               {feasibility.survivalStatus === 'THRIVING_HIGH_SURVIVAL' 
-                ? '✅ Highly Viable & Sustainable' 
+                ? bText('✅ Highly Viable & Sustainable', '✅ अत्यंत व्यवहार्य व शाश्वत', currentLang)
                 : feasibility.survivalStatus === 'MODERATE_VIABILITY'
-                  ? '⚠️ Viable with Buffer'
-                  : '❌ Feedstock Deficit Risk'}
+                  ? bText('⚠️ Viable with Buffer', '⚠️ बफरसह व्यवहार्य', currentLang)
+                  : bText('❌ Feedstock Deficit Risk', '❌ कच्चा माल तुटवडा जोखीम', currentLang)}
             </div>
             
             <span className="text-[11px] text-slate-400 mt-2">
-              Daily Dung: <strong>{feasibility.actualDungCollectedKgPerDay} kg</strong> / Req: <strong>{feasibility.dungRequiredKgPerDay} kg</strong>
+              {bText('Daily Dung:', 'दैनिक शेण:', currentLang)} <strong>{feasibility.actualDungCollectedKgPerDay} kg</strong> / {bText('Req:', 'अपेक्षित:', currentLang)} <strong>{feasibility.dungRequiredKgPerDay} kg</strong>
             </span>
           </div>
         </div>
@@ -244,7 +252,13 @@ export const GramPanchayatBiogasDashboard: React.FC<GramPanchayatBiogasDashboard
         <div className="mt-6 pt-4 border-t border-slate-800 flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center space-x-2 text-xs text-amber-300">
             <Sparkles className="w-4 h-4 text-amber-400" />
-            <span>Simulating <strong>{plantCapacityM3} m³ Plant</strong> for <strong>{targetHouseholds} Connected Households</strong></span>
+            <span>
+              {bText(
+                `Simulating ${plantCapacityM3} m³ Plant for ${targetHouseholds} Connected Households`,
+                `${targetHouseholds} जोडलेल्या कुटुंबांसाठी ${plantCapacityM3} m³ प्रकल्पाचे सिम्युलेशन`,
+                currentLang
+              )}
+            </span>
           </div>
 
           <div className="flex items-center space-x-2">
@@ -254,7 +268,11 @@ export const GramPanchayatBiogasDashboard: React.FC<GramPanchayatBiogasDashboard
               className="bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-extrabold text-xs px-4 py-2 rounded-xl shadow transition flex items-center space-x-1.5"
             >
               <Sparkles className="w-3.5 h-3.5" />
-              <span>{isLoadingAi ? 'Analyzing...' : 'Generate Gram Sabha AI Report'}</span>
+              <span>
+                {isLoadingAi 
+                  ? bText('Analyzing...', 'विश्लेषण करत आहे...', currentLang) 
+                  : bText('Generate Gram Sabha AI Report', 'ग्रामसभा AI अहवाल तयार करा', currentLang)}
+              </span>
             </button>
 
             <button
@@ -262,7 +280,7 @@ export const GramPanchayatBiogasDashboard: React.FC<GramPanchayatBiogasDashboard
               className="bg-slate-800 hover:bg-slate-700 text-white font-semibold text-xs px-3.5 py-2 rounded-xl border border-slate-700 transition flex items-center space-x-1.5"
             >
               <Printer className="w-3.5 h-3.5" />
-              <span>Print Brief</span>
+              <span>{bText('Print Brief', 'संक्षिप्त प्रत प्रिंट करा', currentLang)}</span>
             </button>
           </div>
         </div>
@@ -278,10 +296,10 @@ export const GramPanchayatBiogasDashboard: React.FC<GramPanchayatBiogasDashboard
             <div>
               <div className="flex flex-wrap items-center gap-2">
                 <h3 className="font-bold text-slate-800 text-base">
-                  Live Thermal-Humidity Index (THI) & Climate Factor
+                  {bText('Live Thermal-Humidity Index (THI) & Climate Factor', 'थेट हवामान-आर्द्रता निर्देशांक (THI) व हवामान घटक', currentLang)}
                 </h3>
                 <span className={`text-xs px-2.5 py-0.5 rounded-full font-bold border ${heatStressInfo.badgeColor}`}>
-                  {heatStressInfo.label}
+                  {tr(heatStressInfo.label, currentLang)}
                 </span>
                 <span className="inline-flex items-center space-x-1 bg-sky-50 text-sky-700 text-[11px] font-semibold px-2 py-0.5 rounded-full border border-sky-200">
                   <span className="w-1.5 h-1.5 rounded-full bg-sky-500 animate-pulse" />
@@ -289,7 +307,7 @@ export const GramPanchayatBiogasDashboard: React.FC<GramPanchayatBiogasDashboard
                 </span>
               </div>
               <p className="text-xs text-slate-500 mt-1 flex flex-wrap items-center gap-2">
-                <span>{weather.condition}</span>
+                <span>{getWeatherConditionTranslation(weather.condition, currentLang)}</span>
                 <span>•</span>
                 <span>{weather.locationName || (village ? `${village.name} (${village.latitude.toFixed(2)}°N, ${village.longitude.toFixed(2)}°E)` : 'Vidarbha Agro-Zone')}</span>
               </p>
@@ -299,31 +317,31 @@ export const GramPanchayatBiogasDashboard: React.FC<GramPanchayatBiogasDashboard
           <div className="flex flex-wrap items-center gap-2 sm:gap-3">
             <div className="flex items-center space-x-3 sm:space-x-4 text-sm bg-slate-50 p-2.5 rounded-xl border border-slate-200">
               <div>
-                <span className="text-[11px] text-slate-400 block font-medium">Temp</span>
+                <span className="text-[11px] text-slate-400 block font-medium">{bText('Temp', 'तापमान', currentLang)}</span>
                 <span className="font-bold text-slate-800 text-sm sm:text-base">{weather.tempC}°C</span>
               </div>
               {weather.apparentTemperatureC !== undefined && (
                 <>
                   <div className="h-6 w-px bg-slate-200" />
                   <div>
-                    <span className="text-[11px] text-slate-400 block font-medium">Feels</span>
+                    <span className="text-[11px] text-slate-400 block font-medium">{bText('Feels', 'भासमान', currentLang)}</span>
                     <span className="font-bold text-slate-700 text-sm sm:text-base">{weather.apparentTemperatureC}°C</span>
                   </div>
                 </>
               )}
               <div className="h-6 w-px bg-slate-200" />
               <div>
-                <span className="text-[11px] text-slate-400 block font-medium">Humidity</span>
+                <span className="text-[11px] text-slate-400 block font-medium">{bText('Humidity', 'आर्द्रता', currentLang)}</span>
                 <span className="font-bold text-slate-800 text-sm sm:text-base">{weather.humidityPercent}%</span>
               </div>
               <div className="h-6 w-px bg-slate-200" />
               <div>
-                <span className="text-[11px] text-slate-400 block font-medium">Wind</span>
+                <span className="text-[11px] text-slate-400 block font-medium">{bText('Wind', 'वारा', currentLang)}</span>
                 <span className="font-bold text-slate-800 text-sm sm:text-base">{weather.windSpeedKmH} <span className="text-[10px] font-normal text-slate-500">km/h</span></span>
               </div>
               <div className="h-6 w-px bg-slate-200" />
               <div>
-                <span className="text-[11px] text-slate-400 block font-medium">THI</span>
+                <span className="text-[11px] text-slate-400 block font-medium">{bText('THI', 'उष्णता', currentLang)}</span>
                 <span className="font-extrabold text-amber-600 text-base sm:text-lg">{weather.thi}</span>
               </div>
             </div>
@@ -336,7 +354,7 @@ export const GramPanchayatBiogasDashboard: React.FC<GramPanchayatBiogasDashboard
                 className="bg-slate-100 hover:bg-slate-200 text-slate-700 p-2.5 rounded-xl border border-slate-200 text-xs font-semibold flex items-center space-x-1 transition active:scale-95 disabled:opacity-60"
               >
                 <RefreshCw className={`w-4 h-4 ${isRefreshingWeather ? 'animate-spin text-sky-600' : ''}`} />
-                <span className="hidden sm:inline">Refresh</span>
+                <span className="hidden sm:inline">{bText('Refresh', 'रिफ्रेश', currentLang)}</span>
               </button>
             )}
           </div>
@@ -346,8 +364,8 @@ export const GramPanchayatBiogasDashboard: React.FC<GramPanchayatBiogasDashboard
         <div className="mt-3 bg-amber-50/70 border border-amber-200 rounded-xl p-3 text-xs text-amber-900 flex items-start space-x-2">
           <Sparkles className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
           <div>
-            <span className="font-semibold">Live Open-Meteo Meteorological Impact on Herd & Fermentation: </span>
-            {heatStressInfo.advice}
+            <span className="font-semibold">{bText('Live Open-Meteo Meteorological Impact on Herd & Fermentation:', 'पशुधन व बायोगॅस प्रक्रियेवर हवामानाचा थेट प्रभाव:', currentLang)} </span>
+            {currentLang === 'mr' ? 'उष्णतेमुळे जनावरांचा चारा खाण्याचे प्रमाण कमी होऊ शकते, पुरेसे थंड पिण्याचे पाणी द्यावे व शेणखत नियमित आंबवले जावे.' : heatStressInfo.advice}
           </div>
         </div>
       </div>
@@ -358,14 +376,14 @@ export const GramPanchayatBiogasDashboard: React.FC<GramPanchayatBiogasDashboard
         {/* 1. Daily Dung Supply vs Demand */}
         <div className="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs hover:border-amber-300 transition">
           <div className="flex items-center justify-between text-slate-500 text-xs mb-1">
-            <span className="font-semibold">Daily Dung Supply</span>
+            <span className="font-semibold">{bText('Daily Dung Supply', 'दैनिक शेण पुरवठा', currentLang)}</span>
             <Flame className="w-4 h-4 text-amber-600" />
           </div>
           <div className="text-xl font-extrabold text-slate-900">
             {feasibility.actualDungCollectedKgPerDay} <span className="text-xs font-semibold text-slate-500">kg/day</span>
           </div>
           <div className="mt-2 text-[11px] text-slate-600">
-            Digester Target: <strong>{feasibility.dungRequiredKgPerDay} kg</strong>
+            {bText('Digester Target:', 'डायजेस्टर लक्ष्य:', currentLang)} <strong>{feasibility.dungRequiredKgPerDay} kg</strong>
             <div className="w-full bg-slate-100 h-1.5 rounded-full mt-1 overflow-hidden">
               <div 
                 className={`h-full rounded-full ${
@@ -380,56 +398,56 @@ export const GramPanchayatBiogasDashboard: React.FC<GramPanchayatBiogasDashboard
         {/* 2. Piped Gas Households Sustained */}
         <div className="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs hover:border-emerald-300 transition">
           <div className="flex items-center justify-between text-slate-500 text-xs mb-1">
-            <span className="font-semibold">Piped Gas Coverage</span>
+            <span className="font-semibold">{bText('Piped Gas Coverage', 'पाईप गॅस व्याप्ती', currentLang)}</span>
             <Users className="w-4 h-4 text-emerald-600" />
           </div>
           <div className="text-xl font-extrabold text-slate-900">
-            {Math.floor(feasibility.gasOutputPerDayM3 / 0.85)} <span className="text-xs font-semibold text-slate-500">Homes</span>
+            {Math.floor(feasibility.gasOutputPerDayM3 / 0.85)} <span className="text-xs font-semibold text-slate-500">{bText('Homes', 'घरे', currentLang)}</span>
           </div>
           <div className="mt-2 text-[11px] text-emerald-700 font-medium">
-            Gas Stability: <strong>{feasibility.pipedGasStabilityScore}%</strong> supply assurance
+            {bText('Gas Stability:', 'गॅस स्थिरता:', currentLang)} <strong>{feasibility.pipedGasStabilityScore}%</strong> {bText('supply assurance', 'पुरवठा हमी', currentLang)}
           </div>
         </div>
 
         {/* 3. LPG Cylinders Replaced */}
         <div className="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs hover:border-indigo-300 transition">
           <div className="flex items-center justify-between text-slate-500 text-xs mb-1">
-            <span className="font-semibold">LPG Replaced</span>
+            <span className="font-semibold">{bText('LPG Replaced', 'एलपीजी सिलिंडर बचत', currentLang)}</span>
             <TrendingUp className="w-4 h-4 text-indigo-600" />
           </div>
           <div className="text-xl font-extrabold text-slate-900">
-            {feasibility.lpgEquivalenceCylindersPerMonth} <span className="text-xs font-semibold text-slate-500">Cylinders / mo</span>
+            {feasibility.lpgEquivalenceCylindersPerMonth} <span className="text-xs font-semibold text-slate-500">{bText('Cylinders / mo', 'सिलिंडर / महिना', currentLang)}</span>
           </div>
           <div className="mt-2 text-[11px] text-slate-600">
-            Village Savings: <strong>~₹{Math.round(feasibility.lpgEquivalenceCylindersPerMonth * 600).toLocaleString('en-IN')}/mo</strong>
+            {bText('Village Savings:', 'गावाची बचत:', currentLang)} <strong>~₹{Math.round(feasibility.lpgEquivalenceCylindersPerMonth * 600).toLocaleString('en-IN')}/mo</strong>
           </div>
         </div>
 
         {/* 4. Enriched Bio-Slurry Organic Fertilizer */}
         <div className="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs hover:border-emerald-300 transition">
           <div className="flex items-center justify-between text-slate-500 text-xs mb-1">
-            <span className="font-semibold">Bio-Slurry Output</span>
+            <span className="font-semibold">{bText('Bio-Slurry Output', 'सेंद्रिय स्लरी खत उत्पादन', currentLang)}</span>
             <Leaf className="w-4 h-4 text-emerald-600" />
           </div>
           <div className="text-xl font-extrabold text-emerald-800">
-            {feasibility.organicBioSlurryTonsPerMonth} <span className="text-xs font-semibold text-slate-500">Tons / mo</span>
+            {feasibility.organicBioSlurryTonsPerMonth} <span className="text-xs font-semibold text-slate-500">{bText('Tons / mo', 'टन / महिना', currentLang)}</span>
           </div>
           <div className="mt-2 text-[11px] text-slate-600">
-            High NPK for Cotton & Oranges
+            {bText('High NPK for Cotton & Oranges', 'कापूस व संत्रा पिकांसाठी उत्तम NPK', currentLang)}
           </div>
         </div>
 
         {/* 5. Gram Panchayat Monthly Net Surplus */}
         <div className="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs hover:border-amber-300 transition">
           <div className="flex items-center justify-between text-slate-500 text-xs mb-1">
-            <span className="font-semibold">Monthly Net Surplus</span>
+            <span className="font-semibold">{bText('Monthly Net Surplus', 'मासिक निव्वळ नफा', currentLang)}</span>
             <IndianRupee className="w-4 h-4 text-amber-600" />
           </div>
           <div className={`text-xl font-extrabold ${feasibility.monthlyNetSurplusInr >= 0 ? 'text-emerald-700' : 'text-red-600'}`}>
             ₹{feasibility.monthlyNetSurplusInr.toLocaleString('en-IN')} <span className="text-xs font-semibold text-slate-500">/mo</span>
           </div>
           <div className="mt-2 text-[11px] text-slate-600">
-            Payback: <strong>{feasibility.paybackPeriodMonths < 100 ? `${feasibility.paybackPeriodMonths} Months` : 'Needs Optimization'}</strong>
+            {bText('Payback:', 'गुंतवणूक परतफेड:', currentLang)} <strong>{feasibility.paybackPeriodMonths < 100 ? `${feasibility.paybackPeriodMonths} ${bText('Months', 'महिने', currentLang)}` : bText('Needs Optimization', 'नियोजन आवश्यक', currentLang)}</strong>
           </div>
         </div>
 
@@ -444,10 +462,10 @@ export const GramPanchayatBiogasDashboard: React.FC<GramPanchayatBiogasDashboard
             <div className="flex items-center space-x-2">
               <Sliders className="w-4 h-4 text-amber-600" />
               <h3 className="font-extrabold text-slate-900 text-sm">
-                Biogas Plant Parameters & Sliders
+                {bText('Biogas Plant Parameters & Sliders', 'बायोगॅस प्रकल्प मापदंड व सिम्युलेटर', currentLang)}
               </h3>
             </div>
-            <span className="text-xs text-slate-400">Real-time dynamic recalculation</span>
+            <span className="text-xs text-slate-400">{bText('Real-time dynamic recalculation', 'थेट स्वयंचलित पुनर्गणना', currentLang)}</span>
           </div>
 
           <div className="space-y-4">
@@ -455,9 +473,9 @@ export const GramPanchayatBiogasDashboard: React.FC<GramPanchayatBiogasDashboard
             {/* Slider 1: Plant Capacity */}
             <div>
               <div className="flex justify-between text-xs font-bold text-slate-700 mb-1.5">
-                <span>Biogas Plant Capacity (m³):</span>
+                <span>{bText('Biogas Plant Capacity (m³):', 'बायोगॅस प्रकल्प क्षमता (m³):', currentLang)}</span>
                 <span className="text-amber-700 bg-amber-50 px-2 py-0.5 rounded border border-amber-200">
-                  {plantCapacityM3} m³ / day
+                  {plantCapacityM3} m³ / {bText('day', 'दिवस', currentLang)}
                 </span>
               </div>
               <div className="flex items-center space-x-3">
@@ -480,9 +498,9 @@ export const GramPanchayatBiogasDashboard: React.FC<GramPanchayatBiogasDashboard
             {/* Slider 2: Target Piped Gas Households */}
             <div>
               <div className="flex justify-between text-xs font-bold text-slate-700 mb-1">
-                <span>Target Connected Households:</span>
+                <span>{bText('Target Connected Households:', 'जोडलेली लक्ष्य कुटुंबे:', currentLang)}</span>
                 <span className="text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded font-extrabold border border-emerald-200">
-                  {targetHouseholds} Houses
+                  {targetHouseholds} {bText('Houses', 'कुटुंबे', currentLang)}
                 </span>
               </div>
               <input
@@ -495,9 +513,9 @@ export const GramPanchayatBiogasDashboard: React.FC<GramPanchayatBiogasDashboard
                 className="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-emerald-600"
               />
               <div className="flex justify-between text-[10px] text-slate-400 mt-1">
-                <span>20 Houses</span>
-                <span>Max Sustainable with Current Herd: {Math.floor(feasibility.gasOutputPerDayM3 / 0.85)} Houses</span>
-                <span>250 Houses</span>
+                <span>20 {bText('Houses', 'कुटुंबे', currentLang)}</span>
+                <span>{bText('Max Sustainable with Current Herd:', 'सध्याच्या पशुधनानुसार कमाल क्षमता:', currentLang)} {Math.floor(feasibility.gasOutputPerDayM3 / 0.85)} {bText('Houses', 'कुटुंबे', currentLang)}</span>
+                <span>250 {bText('Houses', 'कुटुंबे', currentLang)}</span>
               </div>
             </div>
 
@@ -505,7 +523,7 @@ export const GramPanchayatBiogasDashboard: React.FC<GramPanchayatBiogasDashboard
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
               <div>
                 <label className="block text-xs font-bold text-slate-700 mb-1">
-                  Dung Purchase Price (₹/kg):
+                  {bText('Dung Purchase Price (₹/kg):', 'शेण खरेदी दर (रु./कि.ग्रॅ.):', currentLang)}
                 </label>
                 <div className="flex items-center space-x-2">
                   <input
@@ -519,12 +537,12 @@ export const GramPanchayatBiogasDashboard: React.FC<GramPanchayatBiogasDashboard
                   />
                   <span className="text-xs font-semibold text-slate-500">₹/kg</span>
                 </div>
-                <span className="text-[10px] text-slate-400">Farmer income: ~₹{Math.round(dungPricePerKg * 30)}/day per cow</span>
+                <span className="text-[10px] text-slate-400">{bText(`Farmer income: ~₹${Math.round(dungPricePerKg * 30)}/day per cow`, `शेतकरी उत्पन्न: ~₹${Math.round(dungPricePerKg * 30)}/दिवस प्रति गाय`, currentLang)}</span>
               </div>
 
               <div>
                 <label className="block text-xs font-bold text-slate-700 mb-1">
-                  Monthly Gas Tariff (₹/house):
+                  {bText('Monthly Gas Tariff (₹/house):', 'मासिक गॅस शुल्क (रु./घर):', currentLang)}
                 </label>
                 <div className="flex items-center space-x-2">
                   <input
@@ -538,7 +556,7 @@ export const GramPanchayatBiogasDashboard: React.FC<GramPanchayatBiogasDashboard
                   />
                   <span className="text-xs font-semibold text-slate-500">₹/mo</span>
                 </div>
-                <span className="text-[10px] text-emerald-600 font-medium">Family saves ₹{950 - gasMonthlyCharge}/mo vs LPG</span>
+                <span className="text-[10px] text-emerald-600 font-medium">{bText(`Family saves ₹${950 - gasMonthlyCharge}/mo vs LPG`, `कुटुंबाची एलपीजी तुलनेत ₹${950 - gasMonthlyCharge}/महिना बचत`, currentLang)}</span>
               </div>
             </div>
 
@@ -546,7 +564,7 @@ export const GramPanchayatBiogasDashboard: React.FC<GramPanchayatBiogasDashboard
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label className="block text-xs font-bold text-slate-700 mb-1">
-                  Bio-Slurry Price (₹/kg):
+                  {bText('Bio-Slurry Price (₹/kg):', 'बायो-स्लरी विक्री दर (रु./कि.ग्रॅ.):', currentLang)}
                 </label>
                 <div className="flex items-center space-x-2">
                   <input
@@ -564,7 +582,7 @@ export const GramPanchayatBiogasDashboard: React.FC<GramPanchayatBiogasDashboard
 
               <div>
                 <label className="block text-xs font-bold text-slate-700 mb-1">
-                  Collection Efficiency (%):
+                  {bText('Collection Efficiency (%):', 'संकलन कार्यक्षमता (%):', currentLang)}
                 </label>
                 <div className="flex items-center space-x-2">
                   <input
@@ -587,12 +605,14 @@ export const GramPanchayatBiogasDashboard: React.FC<GramPanchayatBiogasDashboard
             <Sun className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
             <div>
               <span className="font-bold text-xs text-amber-900 block">
-                Vidarbha Summer THI Deficit Prediction
+                {bText('Vidarbha Summer THI Deficit Prediction', 'विदर्भ उन्हाळा THI तुटवडा अंदाज', currentLang)}
               </span>
               <p className="text-[11px] text-amber-800 mt-0.5 leading-relaxed">
-                Current THI: <strong>{weather.thi.toFixed(1)}</strong> ({weather.heatStressCategory.replace(/_/g, ' ')}).
-                In peak Vidarbha summers (May-June 43°C+), feed intake drops 15-20%, leading to an estimated <strong>{feasibility.summerHeatStressDeficitRiskPercent}% drop in daily dung volume</strong>. 
-                Maintain a 20% digester buffer or promote shade net housing across SHGs.
+                {bText(
+                  `Current THI: ${weather.thi.toFixed(1)} (${weather.heatStressCategory.replace(/_/g, ' ')}). In peak Vidarbha summers (May-June 43°C+), feed intake drops 15-20%, leading to an estimated ${feasibility.summerHeatStressDeficitRiskPercent}% drop in daily dung volume. Maintain a 20% digester buffer or promote shade net housing across SHGs.`,
+                  `सध्याचा THI: ${weather.thi.toFixed(1)} (${weather.heatStressCategory.replace(/_/g, ' ')}). कडक उन्हाळ्यात (मे-जून ४३°C+), जनावरांचा चारा खाण्याचे प्रमाण १५-२०% घटून दैनंदिन शेण संकलनात अंदाजे ${feasibility.summerHeatStressDeficitRiskPercent}% घट होऊ शकते. बायोगॅससाठी २०% बफर ठेवावा किंवा शेडनेटचा वापर वाढवावा.`,
+                  currentLang
+                )}
               </p>
             </div>
           </div>
@@ -604,37 +624,37 @@ export const GramPanchayatBiogasDashboard: React.FC<GramPanchayatBiogasDashboard
           {/* Financial Breakdown Card */}
           <div className="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-3">
             <h3 className="font-extrabold text-slate-900 text-sm pb-2 border-b border-slate-100 flex items-center justify-between">
-              <span>Monthly Economics (INR)</span>
+              <span>{bText('Monthly Economics (INR)', 'मासिक आर्थिक ताळेबंद (रुपये)', currentLang)}</span>
               <span className="text-xs text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded font-bold">
-                GOBARdhan Viable
+                {bText('GOBARdhan Viable', 'गोवर्धन व्यवहार्य', currentLang)}
               </span>
             </h3>
 
             <div className="space-y-2 text-xs">
               <div className="flex justify-between text-slate-600">
-                <span>➕ Piped Gas Tariff Revenue ({targetHouseholds} homes):</span>
+                <span>➕ {bText('Piped Gas Tariff Revenue', 'पाईप गॅस महसूल', currentLang)} ({targetHouseholds} {bText('homes', 'घरे', currentLang)}):</span>
                 <strong className="text-slate-900">₹{feasibility.monthlyRevenueGasInr.toLocaleString('en-IN')}</strong>
               </div>
 
               <div className="flex justify-between text-slate-600">
-                <span>➕ Organic Bio-Slurry Sales ({feasibility.organicBioSlurryTonsPerMonth} Tons):</span>
+                <span>➕ {bText('Organic Bio-Slurry Sales', 'सेंद्रिय स्लरी विक्री', currentLang)} ({feasibility.organicBioSlurryTonsPerMonth} {bText('Tons', 'टन', currentLang)}):</span>
                 <strong className="text-slate-900">₹{feasibility.monthlyRevenueSlurryInr.toLocaleString('en-IN')}</strong>
               </div>
 
               <div className="flex justify-between text-slate-600 pt-1 border-t border-slate-100">
-                <span>➖ Dung Procurement Cost paid to SHG Farmers:</span>
+                <span>➖ {bText('Dung Procurement Cost paid to SHG Farmers:', 'शेतकऱ्यांना शेण खरेदी खर्च:', currentLang)}</span>
                 <strong className="text-red-700">-₹{feasibility.monthlyDungProcurementCostInr.toLocaleString('en-IN')}</strong>
               </div>
 
               <div className="flex justify-between text-slate-600">
-                <span>➖ Operator Honorarium & Plant Maintenance:</span>
+                <span>➖ {bText('Operator Honorarium & Plant Maintenance:', 'ऑपरेटर मानधन व देखभाल:', currentLang)}</span>
                 <strong className="text-red-700">-₹{feasibility.monthlyOpexInr.toLocaleString('en-IN')}</strong>
               </div>
 
               <div className="pt-2 border-t-2 border-slate-200 flex justify-between items-baseline font-extrabold text-sm">
-                <span className="text-slate-800">Gram Panchayat Net Surplus:</span>
+                <span className="text-slate-800">{bText('Gram Panchayat Net Surplus:', 'ग्रामपंचायत निव्वळ नफा:', currentLang)}</span>
                 <span className={feasibility.monthlyNetSurplusInr >= 0 ? 'text-emerald-700 text-base' : 'text-red-600 text-base'}>
-                  ₹{feasibility.monthlyNetSurplusInr.toLocaleString('en-IN')} / mo
+                  ₹{feasibility.monthlyNetSurplusInr.toLocaleString('en-IN')} / {bText('mo', 'महिना', currentLang)}
                 </span>
               </div>
             </div>
@@ -645,7 +665,7 @@ export const GramPanchayatBiogasDashboard: React.FC<GramPanchayatBiogasDashboard
             <div className="flex items-center space-x-2">
               <Building2 className="w-4 h-4 text-amber-400" />
               <h4 className="font-extrabold text-sm text-white">
-                Gram Panchayat Key Findings
+                {bText('Gram Panchayat Key Findings', 'ग्रामपंचायत मुख्य निष्कर्ष', currentLang)}
               </h4>
             </div>
 
@@ -663,7 +683,7 @@ export const GramPanchayatBiogasDashboard: React.FC<GramPanchayatBiogasDashboard
                 onClick={onNavigateToPlantProcurement}
                 className="w-full mt-3 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs py-2 rounded-xl transition flex items-center justify-center space-x-1.5"
               >
-                <span>View Live Procurement Logs & Health</span>
+                <span>{bText('View Live Procurement Logs & Health', 'थेट संकलन नोंदी व आरोग्य पहा', currentLang)}</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </button>
             )}
@@ -680,14 +700,14 @@ export const GramPanchayatBiogasDashboard: React.FC<GramPanchayatBiogasDashboard
             <div className="flex items-center space-x-2">
               <Sparkles className="w-5 h-5 text-amber-600" />
               <h3 className="font-extrabold text-slate-900 text-base">
-                Gram Sabha Official Biogas Feasibility Resolution
+                {bText('Gram Sabha Official Biogas Feasibility Resolution', 'ग्रामसभा अधिकृत बायोगॅस ठराव व अहवाल', currentLang)}
               </h3>
             </div>
             <button
               onClick={() => setAiReport(null)}
               className="text-xs text-slate-500 hover:text-slate-800"
             >
-              Close
+              {bText('Close', 'बंद करा', currentLang)}
             </button>
           </div>
 
@@ -698,16 +718,16 @@ export const GramPanchayatBiogasDashboard: React.FC<GramPanchayatBiogasDashboard
           <div className="pt-3 border-t border-amber-200 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
             <div className="flex items-center space-x-2">
               <Calendar className="w-3.5 h-3.5 text-amber-600" />
-              <span>Session: <strong className="text-slate-700">{formattedDate}, {formattedTime}</strong></span>
+              <span>{bText('Session:', 'सत्र:', currentLang)} <strong className="text-slate-700">{formattedDate}, {formattedTime}</strong></span>
               <span className="text-slate-400">•</span>
-              <span>Signed: Sarpanch / Gram Sevak Committee</span>
+              <span>{bText('Signed: Sarpanch / Gram Sevak Committee', 'स्वाक्षरी: सरपंच / ग्रामसेवक समिती', currentLang)}</span>
             </div>
             <button
               onClick={handlePrint}
               className="bg-amber-600 hover:bg-amber-500 text-white font-bold text-xs px-3.5 py-1.5 rounded-lg flex items-center space-x-1"
             >
               <Printer className="w-3 h-3" />
-              <span>Print Resolution</span>
+              <span>{bText('Print Resolution', 'ठराव प्रिंट करा', currentLang)}</span>
             </button>
           </div>
         </div>

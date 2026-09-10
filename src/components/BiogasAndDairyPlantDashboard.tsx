@@ -37,7 +37,7 @@ import {
   SupportedLanguage,
   WeatherData 
 } from '../types';
-import { getTranslation } from '../services/translations';
+import { getTranslation, bText, tr } from '../services/translations';
 
 interface BiogasAndDairyPlantDashboardProps {
   village: Village | undefined;
@@ -59,8 +59,11 @@ const DUNG_QUALITY_BLOCKS = [
   { 
     score: 1, 
     label: '1/5 Poor', 
+    mrLabel: '१/५ खराब',
     shortLabel: 'Poor',
+    mrShortLabel: 'खराब',
     desc: 'Waterlogged / >8% sand & silt', 
+    mrDesc: 'पाणथळ / >८% वाळू व गाळ',
     color: 'bg-red-500', 
     bgLight: 'bg-red-50',
     borderLight: 'border-red-200',
@@ -72,8 +75,11 @@ const DUNG_QUALITY_BLOCKS = [
   { 
     score: 2, 
     label: '2/5 Low', 
+    mrLabel: '२/५ कमी प्रत',
     shortLabel: 'Low',
+    mrShortLabel: 'कमी',
     desc: 'High dry straw / Incomplete slurry mix', 
+    mrDesc: 'जास्त कोरडा पेंढा / अपूर्ण स्लरी मिश्रण',
     color: 'bg-orange-500', 
     bgLight: 'bg-orange-50',
     borderLight: 'border-orange-200',
@@ -85,8 +91,11 @@ const DUNG_QUALITY_BLOCKS = [
   { 
     score: 3, 
     label: '3/5 Standard', 
+    mrLabel: '३/५ प्रमाणित',
     shortLabel: 'Standard',
+    mrShortLabel: 'प्रमाणित',
     desc: 'Normal consistency (16-18% Total Solids)', 
+    mrDesc: 'सामान्य घनता (१६-१८% एकूण घन घटक)',
     color: 'bg-amber-400', 
     bgLight: 'bg-amber-50',
     borderLight: 'border-amber-200',
@@ -98,8 +107,11 @@ const DUNG_QUALITY_BLOCKS = [
   { 
     score: 4, 
     label: '4/5 Good', 
+    mrLabel: '४/५ चांगली',
     shortLabel: 'Good',
+    mrShortLabel: 'चांगली',
     desc: 'Optimal moisture, clean straw-free dung', 
+    mrDesc: 'योग्य ओलावा, स्वच्छ व पेंढाविरहित शेण',
     color: 'bg-lime-500', 
     bgLight: 'bg-lime-50',
     borderLight: 'border-lime-200',
@@ -111,8 +123,11 @@ const DUNG_QUALITY_BLOCKS = [
   { 
     score: 5, 
     label: '5/5 Optimal', 
+    mrLabel: '५/५ उत्कृष्ट',
     shortLabel: 'Optimal',
+    mrShortLabel: 'उत्कृष्ट',
     desc: 'Pure fresh dung, zero sand, high methane yield', 
+    mrDesc: 'शुद्ध ताजे शेण, शून्य वाळू, उच्च मिथेन उत्पादन',
     color: 'bg-emerald-600', 
     bgLight: 'bg-emerald-50',
     borderLight: 'border-emerald-200',
@@ -128,8 +143,11 @@ const MILK_QUALITY_BLOCKS = [
   { 
     score: 1, 
     label: '1/5 Poor', 
+    mrLabel: '१/५ खराब',
     shortLabel: 'Sour/Rejected',
+    mrShortLabel: 'आंबट/नाकारले',
     desc: 'Fat <3.0% / High acidity / Clots', 
+    mrDesc: 'फॅट <३.०% / जास्त आंबटपणा / गुठळ्या',
     color: 'bg-red-500', 
     bgLight: 'bg-red-50',
     borderLight: 'border-red-200',
@@ -143,8 +161,11 @@ const MILK_QUALITY_BLOCKS = [
   { 
     score: 2, 
     label: '2/5 Low', 
+    mrLabel: '२/५ कमी प्रत',
     shortLabel: 'Low Fat',
+    mrShortLabel: 'कमी फॅट',
     desc: 'Fat 3.2 - 3.5% / Low SNF <8.0%', 
+    mrDesc: 'फॅट ३.२-३.५% / कमी एसएनएफ <८.०%',
     color: 'bg-orange-500', 
     bgLight: 'bg-orange-50',
     borderLight: 'border-orange-200',
@@ -158,8 +179,11 @@ const MILK_QUALITY_BLOCKS = [
   { 
     score: 3, 
     label: '3/5 Standard', 
+    mrLabel: '३/५ प्रमाणित',
     shortLabel: 'Standard',
+    mrShortLabel: 'प्रमाणित',
     desc: 'Fat 3.8 - 4.2% / SNF 8.5% (Grade A)', 
+    mrDesc: 'फॅट ३.८-४.२% / एसएनएफ ८.५% (दर्जा अ)',
     color: 'bg-amber-400', 
     bgLight: 'bg-amber-50',
     borderLight: 'border-amber-200',
@@ -173,8 +197,11 @@ const MILK_QUALITY_BLOCKS = [
   { 
     score: 4, 
     label: '4/5 Good', 
+    mrLabel: '४/५ चांगली',
     shortLabel: 'High Fat',
+    mrShortLabel: 'जास्त फॅट',
     desc: 'Fat 4.5 - 5.2% / SNF 8.8% (Rich)', 
+    mrDesc: 'फॅट ४.५-५.२% / एसएनएफ ८.८% (समृद्ध)',
     color: 'bg-lime-500', 
     bgLight: 'bg-lime-50',
     borderLight: 'border-lime-200',
@@ -188,8 +215,11 @@ const MILK_QUALITY_BLOCKS = [
   { 
     score: 5, 
     label: '5/5 Premium', 
+    mrLabel: '५/५ उत्कृष्ट',
     shortLabel: 'Premium',
+    mrShortLabel: 'प्रीमियम',
     desc: 'Fat >6.0% / SNF >9.0% (Pure Murrah / A2)', 
+    mrDesc: 'फॅट >६.०% / एसएनएफ >९.०% (शुद्ध मुऱ्हा / ए२)',
     color: 'bg-emerald-600', 
     bgLight: 'bg-emerald-50',
     borderLight: 'border-emerald-200',
@@ -565,19 +595,23 @@ export const BiogasAndDairyPlantDashboard: React.FC<BiogasAndDairyPlantDashboard
           <div>
             <div className="flex flex-wrap items-center gap-2 mb-1.5">
               <span className="bg-indigo-600 text-white font-extrabold text-[10px] px-2.5 py-0.5 rounded-full uppercase tracking-wider">
-                Biogas & Dairy Hub Operator
+                {bText('Biogas & Dairy Hub Operator', 'बायोगॅस व डेअरी हब ऑपरेटर', currentLang)}
               </span>
               <span className="bg-slate-800 text-slate-300 text-[11px] px-2.5 py-0.5 rounded-full font-medium">
-                📍 {village?.name || 'All Villages'}
+                📍 {village?.name || bText('All Villages', 'सर्व गावे', currentLang)}
               </span>
             </div>
 
             <h1 className="text-xl sm:text-2xl font-black text-white tracking-tight">
-              Biogas Plant & Dairy Procurement Hub
+              {bText('Biogas Plant & Dairy Procurement Hub', 'बायोगॅस प्रकल्प व दुग्ध खरेदी केंद्र', currentLang)}
             </h1>
             
             <p className="text-xs text-slate-300 mt-1 max-w-2xl leading-relaxed">
-              Fast intake grading with instant cow ear tag / farmer lookup, 5-block quality rating, and automated payments.
+              {bText(
+                'Fast intake grading with instant cow ear tag / farmer lookup, 5-block quality rating, and automated payments.',
+                'झटपट कानातील टॅग/शेतकरी शोध, ५-ब्लॉक गुणवत्ता प्रतवारी आणि स्वयंचलित देयक वितरणासह थेट संकलन.',
+                currentLang
+              )}
             </p>
           </div>
 
@@ -586,7 +620,7 @@ export const BiogasAndDairyPlantDashboard: React.FC<BiogasAndDairyPlantDashboard
             <div className="bg-slate-900/90 px-4 py-2.5 rounded-xl border border-indigo-700/50 flex items-center space-x-3">
               <div className="text-left">
                 <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">
-                  10-Yr Survival Index
+                  {bText('10-Yr Survival Index', '१०-वर्षीय अस्तित्व निर्देशांक', currentLang)}
                 </span>
                 <span className={`text-2xl font-black ${
                   plantSurvivalScore >= 75 ? 'text-emerald-400' : plantSurvivalScore >= 50 ? 'text-amber-400' : 'text-red-400'
@@ -595,7 +629,7 @@ export const BiogasAndDairyPlantDashboard: React.FC<BiogasAndDairyPlantDashboard
                 </span>
               </div>
               <span className="text-[10px] font-extrabold text-emerald-300 bg-emerald-500/20 px-2 py-1 rounded-lg border border-emerald-500/30">
-                {plantSurvivalScore >= 75 ? '🟢 High Survival' : '🟡 Moderate'}
+                {plantSurvivalScore >= 75 ? bText('🟢 High Survival', '🟢 उच्च कार्यक्षमता', currentLang) : bText('🟡 Moderate', '🟡 मध्यम', currentLang)}
               </span>
             </div>
 
@@ -605,7 +639,7 @@ export const BiogasAndDairyPlantDashboard: React.FC<BiogasAndDairyPlantDashboard
               className="bg-indigo-600/30 hover:bg-indigo-600/50 text-indigo-200 font-bold text-xs px-3.5 py-2.5 rounded-xl border border-indigo-500/40 transition flex items-center space-x-1.5 cursor-pointer"
             >
               <Sparkles className="w-3.5 h-3.5 text-amber-400" />
-              <span>{isLoadingAi ? 'Analyzing...' : 'AI Advisor'}</span>
+              <span>{isLoadingAi ? bText('Analyzing...', 'विश्लेषण करत आहे...', currentLang) : bText('AI Advisor', 'AI सल्लागार', currentLang)}</span>
             </button>
           </div>
         </div>
@@ -621,10 +655,10 @@ export const BiogasAndDairyPlantDashboard: React.FC<BiogasAndDairyPlantDashboard
           <div className="flex items-center space-x-2">
             <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
             <h2 className="text-sm font-extrabold text-slate-900 tracking-tight">
-              Live Intake & Quality Grading Desk
+              {bText('Live Intake & Quality Grading Desk', 'थेट संकलन व गुणवत्ता प्रतवारी टेबल', currentLang)}
             </h2>
             <span className="text-[11px] text-slate-400 font-normal hidden sm:inline">
-              (Search Ear Tag / Owner • 5-Block Grade • Direct Receipt)
+              ({bText('Search Ear Tag / Owner • 5-Block Grade • Direct Receipt', 'टॅग क्र. / शेतकरी शोध • ५-ब्लॉक प्रत • थेट पावती', currentLang)})
             </span>
           </div>
 
@@ -637,7 +671,7 @@ export const BiogasAndDairyPlantDashboard: React.FC<BiogasAndDairyPlantDashboard
                 activeDeskView === 'ALL_SPLIT' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600 hover:text-slate-900'
               }`}
             >
-              Split View
+              {bText('Split View', 'दोन्ही दृश्य', currentLang)}
             </button>
             <button
               type="button"
@@ -647,7 +681,7 @@ export const BiogasAndDairyPlantDashboard: React.FC<BiogasAndDairyPlantDashboard
               }`}
             >
               <Flame className="w-3 h-3" />
-              <span>Cow Dung</span>
+              <span>{bText('Cow Dung', 'शेण संकलन', currentLang)}</span>
             </button>
             <button
               type="button"
@@ -657,7 +691,7 @@ export const BiogasAndDairyPlantDashboard: React.FC<BiogasAndDairyPlantDashboard
               }`}
             >
               <Milk className="w-3 h-3" />
-              <span>Dairy Milk</span>
+              <span>{bText('Dairy Milk', 'दूध संकलन', currentLang)}</span>
             </button>
           </div>
         </div>
@@ -680,16 +714,16 @@ export const BiogasAndDairyPlantDashboard: React.FC<BiogasAndDairyPlantDashboard
                     </div>
                     <div>
                       <h3 className="font-extrabold text-slate-900 text-xs">
-                        Cow Dung Intake (Biogas Digester)
+                        {bText('Cow Dung Intake (Biogas Digester)', 'शेण संकलन (बायोगॅस डायजेस्टर)', currentLang)}
                       </h3>
                       <span className="text-[10px] text-amber-800 font-semibold block">
-                        Feedstock Procurement
+                        {bText('Feedstock Procurement', 'कच्चा माल खरेदी', currentLang)}
                       </span>
                     </div>
                   </div>
 
                   <span className="text-[11px] font-extrabold text-amber-900 bg-amber-100 px-2 py-0.5 rounded-full border border-amber-200">
-                    ₹{dungForm.ratePerKg.toFixed(2)} / kg
+                    ₹{dungForm.ratePerKg.toFixed(2)} / {bText('kg', 'किलो', currentLang)}
                   </span>
                 </div>
 
@@ -708,11 +742,11 @@ export const BiogasAndDairyPlantDashboard: React.FC<BiogasAndDairyPlantDashboard
                     <div className="flex items-center justify-between mb-1">
                       <label className="font-bold text-slate-700 text-[11px] flex items-center space-x-1">
                         <Search className="w-3 h-3 text-amber-600" />
-                        <span>Search Cow Tag / Owner / HH-ID:</span>
+                        <span>{bText('Search Cow Tag / Owner / HH-ID:', 'कानाचा टॅग / मालक / कुटुंब क्र. शोधा:', currentLang)}</span>
                       </label>
                       {selectedDungAnimalTag && (
                         <span className="text-[10px] font-bold text-amber-700 bg-amber-100 px-1.5 py-0.5 rounded">
-                          Tag: {selectedDungAnimalTag}
+                          {bText('Tag', 'टॅग', currentLang)}: {selectedDungAnimalTag}
                         </span>
                       )}
                     </div>
@@ -727,7 +761,7 @@ export const BiogasAndDairyPlantDashboard: React.FC<BiogasAndDairyPlantDashboard
                           setIsDungSearchOpen(true);
                         }}
                         onFocus={() => setIsDungSearchOpen(true)}
-                        placeholder="Type Tag # (e.g. MH-31-...), Owner Name, or ID..."
+                        placeholder={currentLang === 'mr' ? 'टॅग क्र. (उदा. MH-31-...), मालकाचे नाव किंवा आयडी टाका...' : 'Type Tag # (e.g. MH-31-...), Owner Name, or ID...'}
                         className="w-full bg-white border border-slate-300 rounded-lg pl-8 pr-3 py-1.5 text-xs font-medium text-slate-900 focus:outline-none focus:ring-1 focus:ring-amber-500 focus:border-amber-500 placeholder:text-slate-400"
                       />
                       <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-2.5 pointer-events-none" />
@@ -750,7 +784,7 @@ export const BiogasAndDairyPlantDashboard: React.FC<BiogasAndDairyPlantDashboard
                       <div className="absolute z-30 left-0 right-0 mt-1 bg-white rounded-xl border border-slate-200 shadow-xl max-h-56 overflow-y-auto divide-y divide-slate-100">
                         {filteredDungCandidates.length === 0 ? (
                           <div className="p-3 text-center text-xs text-slate-500 font-medium">
-                            No cattle tag or farmer matched "{dungSearchQuery}"
+                            {bText('No cattle tag or farmer matched', 'कोणताही टॅग किंवा शेतकरी जुळला नाही', currentLang)} "{dungSearchQuery}"
                           </div>
                         ) : (
                           filteredDungCandidates.map(({ household: h, animals: hhAnimals, matchedTag }) => (
@@ -765,7 +799,7 @@ export const BiogasAndDairyPlantDashboard: React.FC<BiogasAndDairyPlantDashboard
                                   <span className="text-[10px] text-slate-500 font-normal">({h.id})</span>
                                 </div>
                                 <div className="text-[10px] text-slate-500 mt-0.5">
-                                  📍 {h.address || h.villageId} • {hhAnimals.length} Cattle Registered
+                                  📍 {h.address || h.villageId} • {hhAnimals.length} {bText('Cattle Registered', 'नोंदणीकृत जनावरे', currentLang)}
                                 </div>
                                 {hhAnimals.length > 0 && (
                                   <div className="flex flex-wrap gap-1 mt-1">
@@ -782,13 +816,13 @@ export const BiogasAndDairyPlantDashboard: React.FC<BiogasAndDairyPlantDashboard
                                       </span>
                                     ))}
                                     {hhAnimals.length > 3 && (
-                                      <span className="text-[9px] text-slate-400">+{hhAnimals.length - 3} more</span>
+                                      <span className="text-[9px] text-slate-400">+{hhAnimals.length - 3} {bText('more', 'अधिक', currentLang)}</span>
                                     )}
                                   </div>
                                 )}
                               </div>
                               <span className="text-[10px] font-bold text-amber-700 bg-amber-50 px-1.5 py-0.5 rounded shrink-0">
-                                Select
+                                {bText('Select', 'निवडा', currentLang)}
                               </span>
                             </div>
                           ))
@@ -810,7 +844,7 @@ export const BiogasAndDairyPlantDashboard: React.FC<BiogasAndDairyPlantDashboard
                         onClick={() => setIsDungSearchOpen(true)}
                         className="text-[10px] font-bold text-amber-800 hover:text-amber-900 underline shrink-0 cursor-pointer"
                       >
-                        Change
+                        {bText('Change', 'बदला', currentLang)}
                       </button>
                     </div>
                   </div>
@@ -820,10 +854,10 @@ export const BiogasAndDairyPlantDashboard: React.FC<BiogasAndDairyPlantDashboard
                     <div className="flex items-center justify-between text-[11px]">
                       <label className="font-extrabold text-slate-900 flex items-center space-x-1">
                         <Scale className="w-3 h-3 text-amber-600" />
-                        <span>5-Block Quality Grading:</span>
+                        <span>{bText('5-Block Quality Grading:', '५-ब्लॉक गुणवत्ता प्रतवारी:', currentLang)}</span>
                       </label>
                       <span className="font-bold text-slate-600 text-[10px]">
-                        Grade {currentDungBlock.label}
+                        {bText('Grade', 'प्रत', currentLang)} {currentLang === 'mr' ? currentDungBlock.mrLabel : currentDungBlock.label}
                       </span>
                     </div>
 
@@ -849,7 +883,7 @@ export const BiogasAndDairyPlantDashboard: React.FC<BiogasAndDairyPlantDashboard
                               {block.score}
                             </div>
                             <span className="text-[8px] font-bold uppercase tracking-tight truncate max-w-full">
-                              {block.shortLabel}
+                              {currentLang === 'mr' ? block.mrShortLabel : block.shortLabel}
                             </span>
                           </button>
                         );
@@ -857,7 +891,7 @@ export const BiogasAndDairyPlantDashboard: React.FC<BiogasAndDairyPlantDashboard
                     </div>
 
                     <p className="text-[10px] text-slate-500 font-medium">
-                      {currentDungBlock.desc} • Suggested: <strong>₹{currentDungBlock.suggestedRate.toFixed(2)}/kg</strong>
+                      {currentLang === 'mr' ? currentDungBlock.mrDesc : currentDungBlock.desc} • {bText('Suggested', 'शिफारस दर', currentLang)}: <strong>₹{currentDungBlock.suggestedRate.toFixed(2)}/{bText('kg', 'किलो', currentLang)}</strong>
                     </p>
                   </div>
 
@@ -865,8 +899,8 @@ export const BiogasAndDairyPlantDashboard: React.FC<BiogasAndDairyPlantDashboard
                   <div className="grid grid-cols-2 gap-2.5">
                     <div>
                       <div className="flex justify-between items-center mb-0.5">
-                        <label className="font-bold text-slate-700 text-[11px]">Delivered Weight:</label>
-                        <span className="text-[9px] text-slate-400">kg</span>
+                        <label className="font-bold text-slate-700 text-[11px]">{bText('Delivered Weight:', 'आणलेले वजन:', currentLang)}</label>
+                        <span className="text-[9px] text-slate-400">{bText('kg', 'किलो', currentLang)}</span>
                       </div>
                       <input
                         type="number"
@@ -894,8 +928,8 @@ export const BiogasAndDairyPlantDashboard: React.FC<BiogasAndDairyPlantDashboard
 
                     <div>
                       <div className="flex justify-between items-center mb-0.5">
-                        <label className="font-bold text-slate-700 text-[11px]">Rate (₹/kg):</label>
-                        <span className="text-[9px] text-emerald-700 font-bold">Auto</span>
+                        <label className="font-bold text-slate-700 text-[11px]">{bText('Rate (₹/kg):', 'दर (₹/किलो):', currentLang)}</label>
+                        <span className="text-[9px] text-emerald-700 font-bold">{bText('Auto', 'स्वयं', currentLang)}</span>
                       </div>
                       <input
                         type="number"
@@ -913,10 +947,10 @@ export const BiogasAndDairyPlantDashboard: React.FC<BiogasAndDairyPlantDashboard
                   <div className="p-2.5 bg-amber-500/10 rounded-xl border border-amber-200 flex justify-between items-center">
                     <div>
                       <span className="text-[9px] text-amber-900 font-bold uppercase tracking-wider block">
-                        Net Payout
+                        {bText('Net Payout', 'एकूण देयक रक्कम', currentLang)}
                       </span>
                       <span className="text-slate-600 text-[10px] font-medium">
-                        {dungForm.quantityKg} kg × ₹{dungForm.ratePerKg.toFixed(2)}
+                        {dungForm.quantityKg} {bText('kg', 'किलो', currentLang)} × ₹{dungForm.ratePerKg.toFixed(2)}
                       </span>
                     </div>
                     <div className="text-right">
@@ -932,7 +966,7 @@ export const BiogasAndDairyPlantDashboard: React.FC<BiogasAndDairyPlantDashboard
                     className="w-full bg-amber-600 hover:bg-amber-500 text-white font-extrabold py-2 px-3 rounded-lg shadow-xs transition flex items-center justify-center space-x-1.5 text-xs cursor-pointer"
                   >
                     <Flame className="w-3.5 h-3.5" />
-                    <span>Record Dung Intake & Issue Receipt</span>
+                    <span>{bText('Record Dung Intake & Issue Receipt', 'शेण संकलन नोंदवून पावती द्या', currentLang)}</span>
                   </button>
 
                 </form>
@@ -954,16 +988,16 @@ export const BiogasAndDairyPlantDashboard: React.FC<BiogasAndDairyPlantDashboard
                     </div>
                     <div>
                       <h3 className="font-extrabold text-slate-900 text-xs">
-                        Dairy Milk Intake & Chilling Desk
+                        {bText('Dairy Milk Intake & Chilling Desk', 'दुग्ध संकलन व शीतकरण टेबल', currentLang)}
                       </h3>
                       <span className="text-[10px] text-blue-800 font-semibold block">
-                        Collection & Fat Analysis
+                        {bText('Collection & Fat Analysis', 'संकलन व फॅट तपासणी', currentLang)}
                       </span>
                     </div>
                   </div>
 
                   <span className="text-[11px] font-extrabold text-blue-900 bg-blue-100 px-2 py-0.5 rounded-full border border-blue-200">
-                    ₹{milkForm.ratePerLiter.toFixed(2)} / L
+                    ₹{milkForm.ratePerLiter.toFixed(2)} / {bText('L', 'लिटर', currentLang)}
                   </span>
                 </div>
 
@@ -982,11 +1016,11 @@ export const BiogasAndDairyPlantDashboard: React.FC<BiogasAndDairyPlantDashboard
                     <div className="flex items-center justify-between mb-1">
                       <label className="font-bold text-slate-700 text-[11px] flex items-center space-x-1">
                         <Search className="w-3 h-3 text-blue-600" />
-                        <span>Search Cow Tag / Farmer / HH-ID:</span>
+                        <span>{bText('Search Cow Tag / Farmer / HH-ID:', 'कानाचा टॅग / शेतकरी / कुटुंब क्र. शोधा:', currentLang)}</span>
                       </label>
                       {selectedMilkAnimalTag && (
                         <span className="text-[10px] font-bold text-blue-700 bg-blue-100 px-1.5 py-0.5 rounded">
-                          Tag: {selectedMilkAnimalTag}
+                          {bText('Tag', 'टॅग', currentLang)}: {selectedMilkAnimalTag}
                         </span>
                       )}
                     </div>
@@ -1001,7 +1035,7 @@ export const BiogasAndDairyPlantDashboard: React.FC<BiogasAndDairyPlantDashboard
                           setIsMilkSearchOpen(true);
                         }}
                         onFocus={() => setIsMilkSearchOpen(true)}
-                        placeholder="Type Tag # (e.g. MH-31-...), Owner Name, or ID..."
+                        placeholder={currentLang === 'mr' ? 'टॅग क्र. (उदा. MH-31-...), शेतकऱ्याचे नाव किंवा आयडी टाका...' : 'Type Tag # (e.g. MH-31-...), Owner Name, or ID...'}
                         className="w-full bg-white border border-slate-300 rounded-lg pl-8 pr-3 py-1.5 text-xs font-medium text-slate-900 focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500 placeholder:text-slate-400"
                       />
                       <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-2.5 pointer-events-none" />
@@ -1024,7 +1058,7 @@ export const BiogasAndDairyPlantDashboard: React.FC<BiogasAndDairyPlantDashboard
                       <div className="absolute z-30 left-0 right-0 mt-1 bg-white rounded-xl border border-slate-200 shadow-xl max-h-56 overflow-y-auto divide-y divide-slate-100">
                         {filteredMilkCandidates.length === 0 ? (
                           <div className="p-3 text-center text-xs text-slate-500 font-medium">
-                            No cattle tag or farmer matched "{milkSearchQuery}"
+                            {bText('No cattle tag or farmer matched', 'कोणताही टॅग किंवा शेतकरी जुळला नाही', currentLang)} "{milkSearchQuery}"
                           </div>
                         ) : (
                           filteredMilkCandidates.map(({ household: h, animals: hhAnimals, matchedTag, matchedSpecies }) => (
@@ -1039,7 +1073,7 @@ export const BiogasAndDairyPlantDashboard: React.FC<BiogasAndDairyPlantDashboard
                                   <span className="text-[10px] text-slate-500 font-normal">({h.id})</span>
                                 </div>
                                 <div className="text-[10px] text-slate-500 mt-0.5">
-                                  📍 {h.address || h.villageId} • {hhAnimals.length} Milking Cattle
+                                  📍 {h.address || h.villageId} • {hhAnimals.length} {bText('Milking Cattle', 'दुभती जनावरे', currentLang)}
                                 </div>
                                 {hhAnimals.length > 0 && (
                                   <div className="flex flex-wrap gap-1 mt-1">
@@ -1052,17 +1086,17 @@ export const BiogasAndDairyPlantDashboard: React.FC<BiogasAndDairyPlantDashboard
                                             : 'bg-slate-100 text-slate-700'
                                         }`}
                                       >
-                                        🏷️ {a.tagNumber || a.id} ({a.species})
+                                        🏷️ {a.tagNumber || a.id} ({a.species === 'Buffalo' ? bText('Buffalo', 'म्हैस', currentLang) : bText('Cow', 'गाय', currentLang)})
                                       </span>
                                     ))}
                                     {hhAnimals.length > 3 && (
-                                      <span className="text-[9px] text-slate-400">+{hhAnimals.length - 3} more</span>
+                                      <span className="text-[9px] text-slate-400">+{hhAnimals.length - 3} {bText('more', 'अधिक', currentLang)}</span>
                                     )}
                                   </div>
                                 )}
                               </div>
                               <span className="text-[10px] font-bold text-blue-700 bg-blue-50 px-1.5 py-0.5 rounded shrink-0">
-                                Select
+                                {bText('Select', 'निवडा', currentLang)}
                               </span>
                             </div>
                           ))
@@ -1084,7 +1118,7 @@ export const BiogasAndDairyPlantDashboard: React.FC<BiogasAndDairyPlantDashboard
                         onClick={() => setIsMilkSearchOpen(true)}
                         className="text-[10px] font-bold text-blue-800 hover:text-blue-900 underline shrink-0 cursor-pointer"
                       >
-                        Change
+                        {bText('Change', 'बदला', currentLang)}
                       </button>
                     </div>
                   </div>
@@ -1094,10 +1128,10 @@ export const BiogasAndDairyPlantDashboard: React.FC<BiogasAndDairyPlantDashboard
                     <div className="flex items-center justify-between text-[11px]">
                       <label className="font-extrabold text-slate-900 flex items-center space-x-1">
                         <Droplets className="w-3 h-3 text-blue-600" />
-                        <span>5-Block Quality Grading:</span>
+                        <span>{bText('5-Block Quality Grading:', '५-ब्लॉक गुणवत्ता प्रतवारी:', currentLang)}</span>
                       </label>
                       <span className="font-bold text-slate-600 text-[10px]">
-                        Grade {currentMilkBlock.label}
+                        {bText('Grade', 'प्रत', currentLang)} {currentLang === 'mr' ? currentMilkBlock.mrLabel : currentMilkBlock.label}
                       </span>
                     </div>
 
@@ -1123,7 +1157,7 @@ export const BiogasAndDairyPlantDashboard: React.FC<BiogasAndDairyPlantDashboard
                               {block.score}
                             </div>
                             <span className="text-[8px] font-bold uppercase tracking-tight truncate max-w-full">
-                              {block.shortLabel}
+                              {currentLang === 'mr' ? block.mrShortLabel : block.shortLabel}
                             </span>
                           </button>
                         );
@@ -1131,7 +1165,7 @@ export const BiogasAndDairyPlantDashboard: React.FC<BiogasAndDairyPlantDashboard
                     </div>
 
                     <p className="text-[10px] text-slate-500 font-medium">
-                      {currentMilkBlock.desc} • Suggested: <strong>₹{currentMilkBlock.suggestedRate.toFixed(2)}/L</strong>
+                      {currentLang === 'mr' ? currentMilkBlock.mrDesc : currentMilkBlock.desc} • {bText('Suggested', 'शिफारस दर', currentLang)}: <strong>₹{currentMilkBlock.suggestedRate.toFixed(2)}/{bText('L', 'लिटर', currentLang)}</strong>
                     </p>
                   </div>
 
@@ -1139,7 +1173,7 @@ export const BiogasAndDairyPlantDashboard: React.FC<BiogasAndDairyPlantDashboard
                   <div className="grid grid-cols-3 gap-2">
                     <div>
                       <div className="flex justify-between items-center mb-0.5">
-                        <label className="font-bold text-slate-700 text-[11px]">Quantity (L):</label>
+                        <label className="font-bold text-slate-700 text-[11px]">{bText('Quantity (L):', 'प्रमाण (लिटर):', currentLang)}</label>
                       </div>
                       <input
                         type="number"
@@ -1153,26 +1187,26 @@ export const BiogasAndDairyPlantDashboard: React.FC<BiogasAndDairyPlantDashboard
                     </div>
 
                     <div>
-                      <label className="block font-bold text-slate-700 text-[11px] mb-0.5">Species:</label>
+                      <label className="block font-bold text-slate-700 text-[11px] mb-0.5">{bText('Species:', 'प्रजाती:', currentLang)}</label>
                       <select
                         value={milkForm.animalSpecies}
                         onChange={(e: any) => setMilkForm(prev => ({ ...prev, animalSpecies: e.target.value }))}
                         className="w-full border border-slate-300 bg-white rounded-lg p-1.5 font-bold text-slate-800 text-xs"
                       >
-                        <option value="Cow">Cow</option>
-                        <option value="Buffalo">Buffalo</option>
+                        <option value="Cow">{bText('Cow (गाय)', 'गाय', currentLang)}</option>
+                        <option value="Buffalo">{bText('Buffalo (म्हैस)', 'म्हैस', currentLang)}</option>
                       </select>
                     </div>
 
                     <div>
-                      <label className="block font-bold text-slate-700 text-[11px] mb-0.5">Session:</label>
+                      <label className="block font-bold text-slate-700 text-[11px] mb-0.5">{bText('Session:', 'सत्र:', currentLang)}</label>
                       <select
                         value={milkForm.session}
                         onChange={(e: any) => setMilkForm(prev => ({ ...prev, session: e.target.value }))}
                         className="w-full border border-slate-300 bg-white rounded-lg p-1.5 font-bold text-slate-800 text-xs"
                       >
-                        <option value="MORNING">Morning</option>
-                        <option value="EVENING">Evening</option>
+                        <option value="MORNING">{bText('Morning (सकाळ)', 'सकाळ', currentLang)}</option>
+                        <option value="EVENING">{bText('Evening (संध्याकाळ)', 'संध्याकाळ', currentLang)}</option>
                       </select>
                     </div>
                   </div>
@@ -1181,10 +1215,10 @@ export const BiogasAndDairyPlantDashboard: React.FC<BiogasAndDairyPlantDashboard
                   <div className="p-2.5 bg-blue-500/10 rounded-xl border border-blue-200 flex justify-between items-center">
                     <div>
                       <span className="text-[9px] text-blue-900 font-bold uppercase tracking-wider block">
-                        Net Payout
+                        {bText('Net Payout', 'एकूण देयक रक्कम', currentLang)}
                       </span>
                       <span className="text-slate-600 text-[10px] font-medium">
-                        {milkForm.quantityLiters} L × ₹{milkForm.ratePerLiter.toFixed(2)}
+                        {milkForm.quantityLiters} {bText('L', 'लिटर', currentLang)} × ₹{milkForm.ratePerLiter.toFixed(2)}
                       </span>
                     </div>
                     <div className="text-right">
@@ -1200,7 +1234,7 @@ export const BiogasAndDairyPlantDashboard: React.FC<BiogasAndDairyPlantDashboard
                     className="w-full bg-blue-600 hover:bg-blue-500 text-white font-extrabold py-2 px-3 rounded-lg shadow-xs transition flex items-center justify-center space-x-1.5 text-xs cursor-pointer"
                   >
                     <Milk className="w-3.5 h-3.5" />
-                    <span>Record Milk Intake & Issue Receipt</span>
+                    <span>{bText('Record Milk Intake & Issue Receipt', 'दूध संकलन नोंदवून पावती द्या', currentLang)}</span>
                   </button>
 
                 </form>
@@ -1219,46 +1253,46 @@ export const BiogasAndDairyPlantDashboard: React.FC<BiogasAndDairyPlantDashboard
         
         <div className="bg-white rounded-xl p-3.5 border border-slate-200 shadow-2xs">
           <div className="flex items-center justify-between text-slate-500 text-xs mb-1">
-            <span className="font-semibold">Dung Procured</span>
+            <span className="font-semibold">{bText('Dung Procured', 'खरेदी केलेले शेण', currentLang)}</span>
             <Flame className="w-4 h-4 text-amber-600" />
           </div>
           <div className="text-lg font-extrabold text-slate-900">
-            {totalDungCollectedKg.toLocaleString('en-IN')} <span className="text-xs font-semibold text-slate-500">kg</span>
+            {totalDungCollectedKg.toLocaleString('en-IN')} <span className="text-xs font-semibold text-slate-500">{bText('kg', 'किलो', currentLang)}</span>
           </div>
           <div className="mt-0.5 text-[10px] text-slate-500">
-            Disbursed: <strong>₹{totalDungPaidInr.toLocaleString('en-IN')}</strong>
+            {bText('Disbursed:', 'वितरित रक्कम:', currentLang)} <strong>₹{totalDungPaidInr.toLocaleString('en-IN')}</strong>
           </div>
         </div>
 
         <div className="bg-white rounded-xl p-3.5 border border-slate-200 shadow-2xs">
           <div className="flex items-center justify-between text-slate-500 text-xs mb-1">
-            <span className="font-semibold">Milk Procured</span>
+            <span className="font-semibold">{bText('Milk Procured', 'संकलित दूध', currentLang)}</span>
             <Milk className="w-4 h-4 text-blue-600" />
           </div>
           <div className="text-lg font-extrabold text-slate-900">
-            {totalMilkCollectedL.toFixed(1)} <span className="text-xs font-semibold text-slate-500">L</span>
+            {totalMilkCollectedL.toFixed(1)} <span className="text-xs font-semibold text-slate-500">{bText('L', 'लिटर', currentLang)}</span>
           </div>
           <div className="mt-0.5 text-[10px] text-slate-500">
-            Disbursed: <strong>₹{totalMilkPaidInr.toLocaleString('en-IN')}</strong>
+            {bText('Disbursed:', 'वितरित रक्कम:', currentLang)} <strong>₹{totalMilkPaidInr.toLocaleString('en-IN')}</strong>
           </div>
         </div>
 
         <div className="bg-white rounded-xl p-3.5 border border-slate-200 shadow-2xs">
           <div className="flex items-center justify-between text-slate-500 text-xs mb-1">
-            <span className="font-semibold">Avg Milk Quality</span>
+            <span className="font-semibold">{bText('Avg Milk Quality', 'सरासरी दूध प्रत', currentLang)}</span>
             <Droplets className="w-4 h-4 text-emerald-600" />
           </div>
           <div className="text-lg font-extrabold text-slate-900">
-            {avgFat}% <span className="text-[10px] font-semibold text-slate-500">Fat</span> / {avgSnf}% <span className="text-[10px] font-semibold text-slate-500">SNF</span>
+            {avgFat}% <span className="text-[10px] font-semibold text-slate-500">{bText('Fat', 'फॅट', currentLang)}</span> / {avgSnf}% <span className="text-[10px] font-semibold text-slate-500">{bText('SNF', 'एसएनएफ', currentLang)}</span>
           </div>
           <div className="mt-0.5 text-[10px] text-emerald-700 font-medium">
-            Grade A
+            {bText('Grade A', 'दर्जा अ', currentLang)}
           </div>
         </div>
 
         <div className="bg-white rounded-xl p-3.5 border border-slate-200 shadow-2xs">
           <div className="flex items-center justify-between text-slate-500 text-xs mb-1">
-            <span className="font-semibold">Thermal Heat Index</span>
+            <span className="font-semibold">{bText('Thermal Heat Index', 'उष्णता निर्देशांक (THI)', currentLang)}</span>
             <ThermometerSnowflake className="w-4 h-4 text-amber-600" />
           </div>
           <div className="text-lg font-extrabold text-slate-900">
@@ -1282,7 +1316,7 @@ export const BiogasAndDairyPlantDashboard: React.FC<BiogasAndDairyPlantDashboard
           }`}
         >
           <ShieldCheck className="w-4 h-4" />
-          <span>Plant Survival & Break-Even</span>
+          <span>{bText('Plant Survival & Break-Even', 'प्रकल्प टिकाव व नफा-तोटा विश्लेषण', currentLang)}</span>
         </button>
 
         <button
@@ -1294,7 +1328,7 @@ export const BiogasAndDairyPlantDashboard: React.FC<BiogasAndDairyPlantDashboard
           }`}
         >
           <Flame className="w-4 h-4" />
-          <span>Dung Procurement Logs ({filteredDungLogs.length})</span>
+          <span>{bText('Dung Procurement Logs', 'शेण खरेदी नोंदी', currentLang)} ({filteredDungLogs.length})</span>
         </button>
 
         <button
@@ -1306,7 +1340,7 @@ export const BiogasAndDairyPlantDashboard: React.FC<BiogasAndDairyPlantDashboard
           }`}
         >
           <Milk className="w-4 h-4" />
-          <span>Milk Procurement Logs ({filteredMilkLogs.length})</span>
+          <span>{bText('Milk Procurement Logs', 'दूध संकलन नोंदी', currentLang)} ({filteredMilkLogs.length})</span>
         </button>
 
         <button
@@ -1318,7 +1352,7 @@ export const BiogasAndDairyPlantDashboard: React.FC<BiogasAndDairyPlantDashboard
           }`}
         >
           <HeartPulse className="w-4 h-4" />
-          <span>Village Herd Health Correlation</span>
+          <span>{bText('Village Herd Health Correlation', 'गोवंश आरोग्य व उत्पादन सहसंबंध', currentLang)}</span>
         </button>
       </div>
 
@@ -1332,10 +1366,10 @@ export const BiogasAndDairyPlantDashboard: React.FC<BiogasAndDairyPlantDashboard
               <h3 className="font-extrabold text-slate-900 text-sm flex items-center justify-between pb-3 border-b border-slate-100">
                 <span className="flex items-center space-x-2">
                   <ShieldCheck className="w-4 h-4 text-indigo-600" />
-                  <span>10-Year Biogas Plant Survival & Viability Factors</span>
+                  <span>{bText('10-Year Biogas Plant Survival & Viability Factors', '१०-वर्षीय बायोगॅस प्रकल्प टिकाव व व्यवहार्यता घटक', currentLang)}</span>
                 </span>
                 <span className="text-xs text-emerald-700 font-bold bg-emerald-50 px-2 py-0.5 rounded">
-                  Score: {plantSurvivalScore}/100
+                  {bText('Score', 'गुण', currentLang)}: {plantSurvivalScore}/100
                 </span>
               </h3>
 
@@ -1343,41 +1377,41 @@ export const BiogasAndDairyPlantDashboard: React.FC<BiogasAndDairyPlantDashboard
                 
                 <div>
                   <div className="flex justify-between text-xs font-bold text-slate-700 mb-1">
-                    <span>1. Feedstock Supply Security (Dung Volume Ratio):</span>
-                    <span className="text-emerald-700 font-extrabold">Good (85% Capacity)</span>
+                    <span>{bText('1. Feedstock Supply Security (Dung Volume Ratio):', '१. कच्चा माल पुरवठा सुरक्षितता (शेण प्रमाण):', currentLang)}</span>
+                    <span className="text-emerald-700 font-extrabold">{bText('Good (85% Capacity)', 'उत्तम (८५% क्षमता)', currentLang)}</span>
                   </div>
                   <p className="text-[11px] text-slate-500">
-                    Daily intake: <strong>{estimatedDailyIntake} kg/day</strong>. Sufficient for continuous anaerobic digester methanogenesis.
+                    {bText('Daily intake:', 'दैनिक संकलन:', currentLang)} <strong>{estimatedDailyIntake} {bText('kg/day', 'किलो/दिवस', currentLang)}</strong>. {bText('Sufficient for continuous anaerobic digester methanogenesis.', 'बायोगॅस डायजेस्टरच्या अखंड मिथेन उत्पादनासाठी पुरेसे.', currentLang)}
                   </p>
                 </div>
 
                 <div>
                   <div className="flex justify-between text-xs font-bold text-slate-700 mb-1">
-                    <span>2. Summer Thermal Stress Resilience:</span>
-                    <span className="text-amber-700 font-extrabold">Moderate Risk (-15% Summer Deficit)</span>
+                    <span>{bText('2. Summer Thermal Stress Resilience:', '२. उन्हाळी उष्णता ताण सहनशीलता:', currentLang)}</span>
+                    <span className="text-amber-700 font-extrabold">{bText('Moderate Risk (-15% Summer Deficit)', 'मध्यम जोखीम (उन्हाळ्यात -१५% घट)', currentLang)}</span>
                   </div>
                   <p className="text-[11px] text-slate-500">
-                    Vidarbha summers (42-45°C) reduce cattle forage intake. Mitigation: Maintain a 15-day dry dung slurry buffer pit.
+                    {bText('Vidarbha summers (42-45°C) reduce cattle forage intake. Mitigation: Maintain a 15-day dry dung slurry buffer pit.', 'विदर्भातील उन्हाळा (४२-४५ अंश से.) जनावरांचा चारा खाण्याचे प्रमाण घटवतो. उपाय: १५ दिवसांचा कोरडा शेण स्लरी साठा खड्डा ठेवावा.', currentLang)}
                   </p>
                 </div>
 
                 <div>
                   <div className="flex justify-between text-xs font-bold text-slate-700 mb-1">
-                    <span>3. Farmer Household Payment Consistency:</span>
-                    <span className="text-emerald-700 font-extrabold">High Retention (₹2.00/kg Prompt Payment)</span>
+                    <span>{bText('3. Farmer Household Payment Consistency:', '३. शेतकरी कुटुंबांचे वेळेवर देयक वितरण:', currentLang)}</span>
+                    <span className="text-emerald-700 font-extrabold">{bText('High Retention (₹2.00/kg Prompt Payment)', 'उच्च विश्वास (₹२.००/किलो तात्काळ वाटप)', currentLang)}</span>
                   </div>
                   <p className="text-[11px] text-slate-500">
-                    Women SHG groups earn ₹1,500 - ₹2,500/month per household from dung sales, preventing churn to open defecation.
+                    {bText('Women SHG groups earn ₹1,500 - ₹2,500/month per household from dung sales, preventing churn to open defecation.', 'शेण विक्रीतून महिला बचत गटांना दरमहा ₹१,५०० ते ₹२,५०० प्रति कुटुंब उत्पन्न मिळून स्थैर्य लाभते.', currentLang)}
                   </p>
                 </div>
 
                 <div>
                   <div className="flex justify-between text-xs font-bold text-slate-700 mb-1">
-                    <span>4. Organic Bio-Slurry Commercial Demand:</span>
-                    <span className="text-emerald-700 font-extrabold">High (Vidarbha Citrus & Cotton Belt)</span>
+                    <span>{bText('4. Organic Bio-Slurry Commercial Demand:', '४. सेंद्रिय स्लरी खताची व्यावसायिक मागणी:', currentLang)}</span>
+                    <span className="text-emerald-700 font-extrabold">{bText('High (Vidarbha Citrus & Cotton Belt)', 'उच्च (विदर्भ संत्रा व कापूस पट्टा)', currentLang)}</span>
                   </div>
                   <p className="text-[11px] text-slate-500">
-                    Local farmers replace expensive chemical fertilizers with nitrogen-rich bio-slurry @ ₹2/liter.
+                    {bText('Local farmers replace expensive chemical fertilizers with nitrogen-rich bio-slurry @ ₹2/liter.', 'स्थानिक शेतकरी महागड्या रासायनिक खतांना पर्याय म्हणून नत्रयुक्त बायोगॅस स्लरी ₹२/लिटरने खरेदी करतात.', currentLang)}
                   </p>
                 </div>
 
@@ -1387,28 +1421,28 @@ export const BiogasAndDairyPlantDashboard: React.FC<BiogasAndDairyPlantDashboard
             {/* Seasonal Survival Forecast (5 cols) */}
             <div className="lg:col-span-5 bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-4">
               <h3 className="font-extrabold text-slate-900 text-sm pb-2 border-b border-slate-100 flex items-center justify-between">
-                <span>Seasonal Dung Supply Forecast</span>
+                <span>{bText('Seasonal Dung Supply Forecast', 'हंगामी शेण पुरवठा अंदाज', currentLang)}</span>
                 <Calendar className="w-4 h-4 text-indigo-600" />
               </h3>
 
               <div className="space-y-3 text-xs">
                 <div className="p-3 bg-emerald-50 rounded-xl border border-emerald-200">
                   <div className="flex justify-between font-bold text-emerald-900">
-                    <span>Monsoon & Winter (July - Feb):</span>
-                    <span>115% Output (Flush)</span>
+                    <span>{bText('Monsoon & Winter (July - Feb):', 'पावसाळा व हिवाळा (जुलै - फेब्रु):', currentLang)}</span>
+                    <span>{bText('115% Output (Flush)', '११५% उत्पादन (भरपूर)', currentLang)}</span>
                   </div>
                   <p className="text-[11px] text-emerald-800 mt-1">
-                    Abundant green hybrid napier & crop residues. Dung total solids at optimal 16-18%.
+                    {bText('Abundant green hybrid napier & crop residues. Dung total solids at optimal 16-18%.', 'मुबलक हिरवा नेपिअर चारा व पिकांचे अवशेष. शेणातील एकूण घन घटक योग्य १६-१८%.', currentLang)}
                   </p>
                 </div>
 
                 <div className="p-3 bg-amber-50 rounded-xl border border-amber-200">
                   <div className="flex justify-between font-bold text-amber-900">
-                    <span>Peak Summer (March - June):</span>
-                    <span>85% Output (Thermal Stress)</span>
+                    <span>{bText('Peak Summer (March - June):', 'तीव्र उन्हाळा (मार्च - जून):', currentLang)}</span>
+                    <span>{bText('85% Output (Thermal Stress)', '८५% उत्पादन (उष्णतेचा ताण)', currentLang)}</span>
                   </div>
                   <p className="text-[11px] text-amber-800 mt-1">
-                    Dry forage dominance. Dung output drops ~15%. Provide mineral mixture and shaded housing.
+                    {bText('Dry forage dominance. Dung output drops ~15%. Provide mineral mixture and shaded housing.', 'कोरडा चारा जास्त. शेण उत्पादनात ~१५% घट. खनिज मिश्रण व सावलीची व्यवस्था करावी.', currentLang)}
                   </p>
                 </div>
               </div>
@@ -1424,7 +1458,7 @@ export const BiogasAndDairyPlantDashboard: React.FC<BiogasAndDairyPlantDashboard
           <div className="p-4 border-b border-slate-100 flex flex-wrap items-center justify-between gap-3">
             <h3 className="font-extrabold text-slate-900 text-sm flex items-center space-x-2">
               <Flame className="w-4 h-4 text-amber-600" />
-              <span>Daily Cow Dung Procurement Transactions</span>
+              <span>{bText('Daily Cow Dung Procurement Transactions', 'दैनिक शेण खरेदी व्यवहार', currentLang)}</span>
             </h3>
 
             <button
@@ -1432,7 +1466,7 @@ export const BiogasAndDairyPlantDashboard: React.FC<BiogasAndDairyPlantDashboard
               className="bg-amber-600 hover:bg-amber-500 text-white font-bold text-xs px-3 py-1.5 rounded-lg flex items-center space-x-1 cursor-pointer"
             >
               <Plus className="w-3.5 h-3.5" />
-              <span>Record Dung Delivery</span>
+              <span>{bText('Record Dung Delivery', 'शेण संकलन नोंदवा', currentLang)}</span>
             </button>
           </div>
 
@@ -1440,14 +1474,14 @@ export const BiogasAndDairyPlantDashboard: React.FC<BiogasAndDairyPlantDashboard
             <table className="w-full text-left text-xs">
               <thead className="bg-slate-50 text-slate-600 border-b border-slate-200 uppercase text-[10px] font-extrabold">
                 <tr>
-                  <th className="p-3">Receipt ID</th>
-                  <th className="p-3">Date / Time</th>
-                  <th className="p-3">Farmer & Household</th>
-                  <th className="p-3">Weight (kg)</th>
-                  <th className="p-3">5-Block Quality</th>
-                  <th className="p-3">Rate (₹/kg)</th>
-                  <th className="p-3">Amount Paid</th>
-                  <th className="p-3">Collector</th>
+                  <th className="p-3">{bText('Receipt ID', 'पावती क्र.', currentLang)}</th>
+                  <th className="p-3">{bText('Date / Time', 'दिनांक / वेळ', currentLang)}</th>
+                  <th className="p-3">{bText('Farmer & Household', 'शेतकरी व कुटुंब', currentLang)}</th>
+                  <th className="p-3">{bText('Weight (kg)', 'वजन (किलो)', currentLang)}</th>
+                  <th className="p-3">{bText('5-Block Quality', '५-ब्लॉक प्रतवारी', currentLang)}</th>
+                  <th className="p-3">{bText('Rate (₹/kg)', 'दर (₹/किलो)', currentLang)}</th>
+                  <th className="p-3">{bText('Amount Paid', 'दिलेली रक्कम', currentLang)}</th>
+                  <th className="p-3">{bText('Collector', 'संकलक', currentLang)}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100 font-medium">
@@ -1467,7 +1501,7 @@ export const BiogasAndDairyPlantDashboard: React.FC<BiogasAndDairyPlantDashboard
                         </button>
                         <span className="text-[10px] text-slate-400 block">{log.householdId}</span>
                       </td>
-                      <td className="p-3 font-bold text-slate-900">{log.quantityKg} kg</td>
+                      <td className="p-3 font-bold text-slate-900">{log.quantityKg} {bText('kg', 'किलो', currentLang)}</td>
                       <td className="p-3">
                         <div className="flex items-center space-x-1">
                           <div className="flex space-x-0.5">
@@ -1481,7 +1515,7 @@ export const BiogasAndDairyPlantDashboard: React.FC<BiogasAndDairyPlantDashboard
                             ))}
                           </div>
                           <span className={`text-[10px] font-extrabold ml-1.5 px-1.5 py-0.2 rounded ${qBlock.bgLight} ${qBlock.textLight}`}>
-                            {score}/5 ({qBlock.shortLabel})
+                            {score}/5 ({currentLang === 'mr' ? qBlock.mrShortLabel : qBlock.shortLabel})
                           </span>
                         </div>
                       </td>
@@ -1503,7 +1537,7 @@ export const BiogasAndDairyPlantDashboard: React.FC<BiogasAndDairyPlantDashboard
           <div className="p-4 border-b border-slate-100 flex flex-wrap items-center justify-between gap-3">
             <h3 className="font-extrabold text-slate-900 text-sm flex items-center space-x-2">
               <Milk className="w-4 h-4 text-blue-600" />
-              <span>Daily Dairy Milk Collection Transactions</span>
+              <span>{bText('Daily Dairy Milk Collection Transactions', 'दैनिक दूध संकलन व्यवहार', currentLang)}</span>
             </h3>
 
             <button
@@ -1511,7 +1545,7 @@ export const BiogasAndDairyPlantDashboard: React.FC<BiogasAndDairyPlantDashboard
               className="bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs px-3 py-1.5 rounded-lg flex items-center space-x-1 cursor-pointer"
             >
               <Plus className="w-3.5 h-3.5" />
-              <span>Record Milk Collection</span>
+              <span>{bText('Record Milk Collection', 'दूध संकलन नोंदवा', currentLang)}</span>
             </button>
           </div>
 
@@ -1519,15 +1553,15 @@ export const BiogasAndDairyPlantDashboard: React.FC<BiogasAndDairyPlantDashboard
             <table className="w-full text-left text-xs">
               <thead className="bg-slate-50 text-slate-600 border-b border-slate-200 uppercase text-[10px] font-extrabold">
                 <tr>
-                  <th className="p-3">Receipt ID</th>
-                  <th className="p-3">Date / Session</th>
-                  <th className="p-3">Farmer & Household</th>
-                  <th className="p-3">Species</th>
-                  <th className="p-3">Quantity (L)</th>
-                  <th className="p-3">5-Block Quality</th>
-                  <th className="p-3">Fat %</th>
-                  <th className="p-3">Rate (₹/L)</th>
-                  <th className="p-3">Amount</th>
+                  <th className="p-3">{bText('Receipt ID', 'पावती क्र.', currentLang)}</th>
+                  <th className="p-3">{bText('Date / Session', 'दिनांक / सत्र', currentLang)}</th>
+                  <th className="p-3">{bText('Farmer & Household', 'शेतकरी व कुटुंब', currentLang)}</th>
+                  <th className="p-3">{bText('Species', 'प्रजाती', currentLang)}</th>
+                  <th className="p-3">{bText('Quantity (L)', 'प्रमाण (लिटर)', currentLang)}</th>
+                  <th className="p-3">{bText('5-Block Quality', '५-ब्लॉक प्रतवारी', currentLang)}</th>
+                  <th className="p-3">{bText('Fat %', 'फॅट %', currentLang)}</th>
+                  <th className="p-3">{bText('Rate (₹/L)', 'दर (₹/लिटर)', currentLang)}</th>
+                  <th className="p-3">{bText('Amount', 'रक्कम', currentLang)}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100 font-medium">
@@ -1537,7 +1571,7 @@ export const BiogasAndDairyPlantDashboard: React.FC<BiogasAndDairyPlantDashboard
                   return (
                     <tr key={log.id} className="hover:bg-slate-50 transition">
                       <td className="p-3 font-mono font-bold text-slate-900">{log.id}</td>
-                      <td className="p-3 text-slate-600">{log.date} ({log.session})</td>
+                      <td className="p-3 text-slate-600">{log.date} ({log.session === 'MORNING' ? bText('Morning', 'सकाळ', currentLang) : bText('Evening', 'संध्याकाळ', currentLang)})</td>
                       <td className="p-3">
                         <button 
                           onClick={() => onSelectHousehold && onSelectHousehold(log.householdId)}
@@ -1547,8 +1581,8 @@ export const BiogasAndDairyPlantDashboard: React.FC<BiogasAndDairyPlantDashboard
                         </button>
                         <span className="text-[10px] text-slate-400 block">{log.householdId}</span>
                       </td>
-                      <td className="p-3 text-slate-700 font-semibold">{log.animalSpecies}</td>
-                      <td className="p-3 font-bold text-slate-900">{log.quantityLiters} L</td>
+                      <td className="p-3 text-slate-700 font-semibold">{log.animalSpecies === 'Buffalo' ? bText('Buffalo', 'म्हैस', currentLang) : bText('Cow', 'गाय', currentLang)}</td>
+                      <td className="p-3 font-bold text-slate-900">{log.quantityLiters} {bText('L', 'लिटर', currentLang)}</td>
                       <td className="p-3">
                         <div className="flex items-center space-x-1">
                           <div className="flex space-x-0.5">
@@ -1562,7 +1596,7 @@ export const BiogasAndDairyPlantDashboard: React.FC<BiogasAndDairyPlantDashboard
                             ))}
                           </div>
                           <span className={`text-[10px] font-extrabold ml-1.5 px-1.5 py-0.2 rounded ${qBlock.bgLight} ${qBlock.textLight}`}>
-                            {score}/5 ({qBlock.shortLabel})
+                            {score}/5 ({currentLang === 'mr' ? qBlock.mrShortLabel : qBlock.shortLabel})
                           </span>
                         </div>
                       </td>
@@ -1584,29 +1618,29 @@ export const BiogasAndDairyPlantDashboard: React.FC<BiogasAndDairyPlantDashboard
           <div className="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-4">
             <h3 className="font-extrabold text-slate-900 text-sm flex items-center space-x-2 pb-3 border-b border-slate-100">
               <HeartPulse className="w-4 h-4 text-emerald-600" />
-              <span>Village Cattle Health Correlation with Dung & Milk Output</span>
+              <span>{bText('Village Cattle Health Correlation with Dung & Milk Output', 'शेण व दुग्ध उत्पादनाशी जनावरांच्या आरोग्याचा सहसंबंध', currentLang)}</span>
             </h3>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               
               <div className="p-4 bg-slate-50 rounded-xl border border-slate-200">
-                <span className="text-xs font-bold text-slate-700 block mb-1">Dung Consistency vs Digester Health</span>
+                <span className="text-xs font-bold text-slate-700 block mb-1">{bText('Dung Consistency vs Digester Health', 'शेणाची घनता वि. डायजेस्टर कार्यक्षमता', currentLang)}</span>
                 <p className="text-[11px] text-slate-600 leading-relaxed">
-                  Optimal score 3-4 (Normal moisture). Watery dung due to acute heat stress reduces digester retention time by 18%.
+                  {bText('Optimal score 3-4 (Normal moisture). Watery dung due to acute heat stress reduces digester retention time by 18%.', 'योग्य गुण ३-४ (सामान्य ओलावा). अति उष्णतेमुळे शेण पातळ झाल्यास डायजेस्टरचा प्रक्रियेचा वेळ १८% कमी होतो.', currentLang)}
                 </p>
               </div>
 
               <div className="p-4 bg-slate-50 rounded-xl border border-slate-200">
-                <span className="text-xs font-bold text-slate-700 block mb-1">Milk Fat % vs Rumen Fermentation</span>
+                <span className="text-xs font-bold text-slate-700 block mb-1">{bText('Milk Fat % vs Rumen Fermentation', 'दुधातील फॅट % वि. पचनक्रिया', currentLang)}</span>
                 <p className="text-[11px] text-slate-600 leading-relaxed">
-                  Adequate dry straw (Kadbi/Soybean) maintains acetate production and &gt;4.0% fat in cows and &gt;6.8% in Murrah buffaloes.
+                  {bText('Adequate dry straw (Kadbi/Soybean) maintains acetate production and >4.0% fat in cows and >6.8% in Murrah buffaloes.', 'योग्य प्रमाणात सुका चारा (कडबा/सोयाबीन भुसा) दिल्यास गायींमध्ये >४.०% व म्हशींमध्ये >६.८% फॅट टिकून राहते.', currentLang)}
                 </p>
               </div>
 
               <div className="p-4 bg-slate-50 rounded-xl border border-slate-200">
-                <span className="text-xs font-bold text-slate-700 block mb-1">THI Thermal Warning System</span>
+                <span className="text-xs font-bold text-slate-700 block mb-1">{bText('THI Thermal Warning System', 'टीएचआय (THI) उष्णता इशारा यंत्रणा', currentLang)}</span>
                 <p className="text-[11px] text-slate-600 leading-relaxed">
-                  When THI &gt; 78, field workers advise feeding green fodder during cooler mornings (6-8 AM) and evenings to prevent output collapse.
+                  {bText('When THI > 78, field workers advise feeding green fodder during cooler mornings (6-8 AM) and evenings to prevent output collapse.', 'जेव्हा THI > ७८ असतो, तेव्हा उत्पादन घट टाळण्यासाठी सकाळी थंड वेळेत (६-८) व संध्याकाळी हिरवा चारा देण्याचा सल्ला दिला जातो.', currentLang)}
                 </p>
               </div>
 
@@ -1622,11 +1656,11 @@ export const BiogasAndDairyPlantDashboard: React.FC<BiogasAndDairyPlantDashboard
             <div className="flex items-center space-x-2">
               <Sparkles className="w-5 h-5 text-amber-600" />
               <h3 className="font-extrabold text-slate-900 text-base">
-                Biogas & Dairy Hub Sustainability Advisory
+                {bText('Biogas & Dairy Hub Sustainability Advisory', 'बायोगॅस व दुग्ध संकलन केंद्र टिकाव सल्लागार', currentLang)}
               </h3>
             </div>
-            <button onClick={() => setAiReport(null)} className="text-xs text-slate-500 hover:text-slate-800">
-              Close
+            <button onClick={() => setAiReport(null)} className="text-xs text-slate-500 hover:text-slate-800 cursor-pointer">
+              {bText('Close', 'बंद करा', currentLang)}
             </button>
           </div>
           <div className="text-xs sm:text-sm text-slate-800 leading-relaxed whitespace-pre-line font-medium">
@@ -1642,14 +1676,14 @@ export const BiogasAndDairyPlantDashboard: React.FC<BiogasAndDairyPlantDashboard
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
               <h3 className="font-extrabold text-slate-900 text-sm flex items-center space-x-2">
                 <Flame className="w-4 h-4 text-amber-600" />
-                <span>Log Daily Dung Purchase</span>
+                <span>{bText('Log Daily Dung Purchase', 'दैनिक शेण खरेदी नोंदवा', currentLang)}</span>
               </h3>
-              <button onClick={() => setShowDungModal(false)} className="text-slate-400 hover:text-slate-700">✕</button>
+              <button onClick={() => setShowDungModal(false)} className="text-slate-400 hover:text-slate-700 cursor-pointer">✕</button>
             </div>
 
             <form onSubmit={handleCreateDungRecord} className="space-y-3 text-xs">
               <div>
-                <label className="block font-bold text-slate-700 mb-1">Farmer Household:</label>
+                <label className="block font-bold text-slate-700 mb-1">{bText('Farmer Household:', 'शेतकरी कुटुंब:', currentLang)}</label>
                 <select
                   value={dungForm.householdId}
                   onChange={(e) => {
@@ -1673,7 +1707,7 @@ export const BiogasAndDairyPlantDashboard: React.FC<BiogasAndDairyPlantDashboard
               {/* 5-Block Scale inside Modal */}
               <div className="space-y-1.5 bg-slate-50 p-2.5 rounded-xl border border-slate-200">
                 <label className="block font-extrabold text-slate-800 text-[11px]">
-                  Quality Grade (1-5 Red to Green):
+                  {bText('Quality Grade (1-5 Red to Green):', 'गुणवत्ता प्रतवारी (१-५ लाल ते हिरवा):', currentLang)}
                 </label>
                 <div className="grid grid-cols-5 gap-1">
                   {DUNG_QUALITY_BLOCKS.map(block => (
@@ -1681,7 +1715,7 @@ export const BiogasAndDairyPlantDashboard: React.FC<BiogasAndDairyPlantDashboard
                       key={block.score}
                       type="button"
                       onClick={() => handleSelectDungQuality(block.score)}
-                      className={`p-1.5 rounded-lg text-center font-bold text-[10px] ${
+                      className={`p-1.5 rounded-lg text-center font-bold text-[10px] cursor-pointer ${
                         block.score === dungForm.qualityScore
                           ? `${block.color} text-white shadow-xs`
                           : block.score <= dungForm.qualityScore
@@ -1697,7 +1731,7 @@ export const BiogasAndDairyPlantDashboard: React.FC<BiogasAndDairyPlantDashboard
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block font-bold text-slate-700 mb-1">Quantity (kg):</label>
+                  <label className="block font-bold text-slate-700 mb-1">{bText('Quantity (kg):', 'प्रमाण (किलो):', currentLang)}</label>
                   <input
                     type="number"
                     step="0.5"
@@ -1709,7 +1743,7 @@ export const BiogasAndDairyPlantDashboard: React.FC<BiogasAndDairyPlantDashboard
                 </div>
 
                 <div>
-                  <label className="block font-bold text-slate-700 mb-1">Rate (₹/kg):</label>
+                  <label className="block font-bold text-slate-700 mb-1">{bText('Rate (₹/kg):', 'दर (₹/किलो):', currentLang)}</label>
                   <input
                     type="number"
                     step="0.25"
@@ -1722,7 +1756,7 @@ export const BiogasAndDairyPlantDashboard: React.FC<BiogasAndDairyPlantDashboard
               </div>
 
               <div className="p-2.5 bg-amber-50 rounded-lg border border-amber-200 flex justify-between items-center font-bold">
-                <span className="text-amber-900">Total Payable:</span>
+                <span className="text-amber-900">{bText('Total Payable:', 'एकूण देय रक्कम:', currentLang)}</span>
                 <span className="text-amber-800 text-sm">₹{(dungForm.quantityKg * dungForm.ratePerKg).toFixed(2)}</span>
               </div>
 
@@ -1730,15 +1764,15 @@ export const BiogasAndDairyPlantDashboard: React.FC<BiogasAndDairyPlantDashboard
                 <button
                   type="button"
                   onClick={() => setShowDungModal(false)}
-                  className="px-3 py-1.5 text-slate-600 hover:bg-slate-100 rounded-lg font-bold"
+                  className="px-3 py-1.5 text-slate-600 hover:bg-slate-100 rounded-lg font-bold cursor-pointer"
                 >
-                  Cancel
+                  {bText('Cancel', 'रद्द करा', currentLang)}
                 </button>
                 <button
                   type="submit"
-                  className="bg-amber-600 hover:bg-amber-500 text-white px-4 py-1.5 rounded-lg font-bold shadow-xs"
+                  className="bg-amber-600 hover:bg-amber-500 text-white px-4 py-1.5 rounded-lg font-bold shadow-xs cursor-pointer"
                 >
-                  Save Record
+                  {bText('Save Record', 'नोंद जतन करा', currentLang)}
                 </button>
               </div>
             </form>
@@ -1753,14 +1787,14 @@ export const BiogasAndDairyPlantDashboard: React.FC<BiogasAndDairyPlantDashboard
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
               <h3 className="font-extrabold text-slate-900 text-sm flex items-center space-x-2">
                 <Milk className="w-4 h-4 text-blue-600" />
-                <span>Log Daily Milk Collection</span>
+                <span>{bText('Log Daily Milk Collection', 'दैनिक दूध संकलन नोंदवा', currentLang)}</span>
               </h3>
-              <button onClick={() => setShowMilkModal(false)} className="text-slate-400 hover:text-slate-700">✕</button>
+              <button onClick={() => setShowMilkModal(false)} className="text-slate-400 hover:text-slate-700 cursor-pointer">✕</button>
             </div>
 
             <form onSubmit={handleCreateMilkRecord} className="space-y-3 text-xs">
               <div>
-                <label className="block font-bold text-slate-700 mb-1">Farmer Household:</label>
+                <label className="block font-bold text-slate-700 mb-1">{bText('Farmer Household:', 'शेतकरी कुटुंब:', currentLang)}</label>
                 <select
                   value={milkForm.householdId}
                   onChange={(e) => {
@@ -1784,7 +1818,7 @@ export const BiogasAndDairyPlantDashboard: React.FC<BiogasAndDairyPlantDashboard
               {/* 5-Block Scale inside Modal */}
               <div className="space-y-1.5 bg-slate-50 p-2.5 rounded-xl border border-slate-200">
                 <label className="block font-extrabold text-slate-800 text-[11px]">
-                  Quality Grade (1-5 Red to Green):
+                  {bText('Quality Grade (1-5 Red to Green):', 'गुणवत्ता प्रतवारी (१-५ लाल ते हिरवा):', currentLang)}
                 </label>
                 <div className="grid grid-cols-5 gap-1">
                   {MILK_QUALITY_BLOCKS.map(block => (
@@ -1792,7 +1826,7 @@ export const BiogasAndDairyPlantDashboard: React.FC<BiogasAndDairyPlantDashboard
                       key={block.score}
                       type="button"
                       onClick={() => handleSelectMilkQuality(block.score)}
-                      className={`p-1.5 rounded-lg text-center font-bold text-[10px] ${
+                      className={`p-1.5 rounded-lg text-center font-bold text-[10px] cursor-pointer ${
                         block.score === milkForm.qualityScore
                           ? `${block.color} text-white shadow-xs`
                           : block.score <= milkForm.qualityScore
@@ -1808,7 +1842,7 @@ export const BiogasAndDairyPlantDashboard: React.FC<BiogasAndDairyPlantDashboard
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block font-bold text-slate-700 mb-1">Quantity (Liters):</label>
+                  <label className="block font-bold text-slate-700 mb-1">{bText('Quantity (Liters):', 'प्रमाण (लिटर):', currentLang)}</label>
                   <input
                     type="number"
                     step="0.1"
@@ -1820,21 +1854,21 @@ export const BiogasAndDairyPlantDashboard: React.FC<BiogasAndDairyPlantDashboard
                 </div>
 
                 <div>
-                  <label className="block font-bold text-slate-700 mb-1">Species:</label>
+                  <label className="block font-bold text-slate-700 mb-1">{bText('Species:', 'प्रजाती:', currentLang)}</label>
                   <select
                     value={milkForm.animalSpecies}
                     onChange={(e: any) => setMilkForm({ ...milkForm, animalSpecies: e.target.value })}
                     className="w-full border border-slate-300 rounded-lg p-2 font-bold"
                   >
-                    <option value="Cow">Cow (गाय)</option>
-                    <option value="Buffalo">Buffalo (म्हैस)</option>
+                    <option value="Cow">{bText('Cow', 'गाय', currentLang)}</option>
+                    <option value="Buffalo">{bText('Buffalo', 'म्हैस', currentLang)}</option>
                   </select>
                 </div>
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block font-bold text-slate-700 mb-1">Fat %:</label>
+                  <label className="block font-bold text-slate-700 mb-1">{bText('Fat %:', 'फॅट %:', currentLang)}</label>
                   <input
                     type="number"
                     step="0.1"
@@ -1845,7 +1879,7 @@ export const BiogasAndDairyPlantDashboard: React.FC<BiogasAndDairyPlantDashboard
                 </div>
 
                 <div>
-                  <label className="block font-bold text-slate-700 mb-1">Rate (₹/Liter):</label>
+                  <label className="block font-bold text-slate-700 mb-1">{bText('Rate (₹/Liter):', 'दर (₹/लिटर):', currentLang)}</label>
                   <input
                     type="number"
                     step="0.5"
@@ -1857,7 +1891,7 @@ export const BiogasAndDairyPlantDashboard: React.FC<BiogasAndDairyPlantDashboard
               </div>
 
               <div className="p-2.5 bg-blue-50 rounded-lg border border-blue-200 flex justify-between items-center font-bold">
-                <span className="text-blue-900">Total Payable:</span>
+                <span className="text-blue-900">{bText('Total Payable:', 'एकूण देय रक्कम:', currentLang)}</span>
                 <span className="text-blue-800 text-sm">₹{(milkForm.quantityLiters * milkForm.ratePerLiter).toFixed(2)}</span>
               </div>
 
@@ -1865,15 +1899,15 @@ export const BiogasAndDairyPlantDashboard: React.FC<BiogasAndDairyPlantDashboard
                 <button
                   type="button"
                   onClick={() => setShowMilkModal(false)}
-                  className="px-3 py-1.5 text-slate-600 hover:bg-slate-100 rounded-lg font-bold"
+                  className="px-3 py-1.5 text-slate-600 hover:bg-slate-100 rounded-lg font-bold cursor-pointer"
                 >
-                  Cancel
+                  {bText('Cancel', 'रद्द करा', currentLang)}
                 </button>
                 <button
                   type="submit"
-                  className="bg-blue-600 hover:bg-blue-500 text-white px-4 py-1.5 rounded-lg font-bold shadow-xs"
+                  className="bg-blue-600 hover:bg-blue-500 text-white px-4 py-1.5 rounded-lg font-bold shadow-xs cursor-pointer"
                 >
-                  Save Record
+                  {bText('Save Record', 'नोंद जतन करा', currentLang)}
                 </button>
               </div>
             </form>

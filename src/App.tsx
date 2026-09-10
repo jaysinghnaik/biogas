@@ -91,6 +91,12 @@ export default function App() {
   const [currentRole, setCurrentRole] = useState<UserRole>(activeUser.role);
   const [isLoginModalOpen, setIsLoginModalOpen] = useState<boolean>(false);
   const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState<boolean>(false);
+  const [isDesktopSidebarCollapsed, setIsDesktopSidebarCollapsed] = useState<boolean>(false);
+
+  const handleToggleSidebar = () => {
+    setIsMobileSidebarOpen(prev => !prev);
+    setIsDesktopSidebarCollapsed(prev => !prev);
+  };
 
   const [auditLogs, setAuditLogs] = useState<Array<{ timestamp: string; action: string; user: string; details: string }>>([
     {
@@ -102,8 +108,8 @@ export default function App() {
   ]);
 
   // App Navigation & Language State
-  const [selectedVillageId, setSelectedVillageId] = useState<string>('NGP-V01');
-  const [currentLang, setCurrentLang] = useState<SupportedLanguage>('en'); // English default
+  const [selectedVillageId, setSelectedVillageId] = useState<string>('NGP-KTB'); // Default to Kathabodi
+  const [currentLang, setCurrentLang] = useState<SupportedLanguage>('en'); // English default, switchable to Marathi on top
   const [currentView, setCurrentView] = useState<'dashboard' | 'solar-assessment' | 'household-detail' | 'animal-detail' | 'vet-queue' | 'admin-params' | 'panchayat-biogas' | 'plant-procurement'>('dashboard');
   
   const [activeHouseholdId, setActiveHouseholdId] = useState<string | null>(null);
@@ -116,16 +122,22 @@ export default function App() {
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [qrData, setQrData] = useState<{ id: string; title: string; subtitle: string } | null>(null);
 
-  // Weather state
+  // Weather state (using Open-Meteo API for village Kathabodi by default)
   const [weather, setWeather] = useState<WeatherData>({
-    tempC: 34.5,
-    humidityPercent: 55,
-    thi: 83.2,
+    tempC: 30.2,
+    humidityPercent: 62,
+    thi: 80.4,
     heatStressCategory: 'MODERATE_STRESS',
-    condition: 'Partly Cloudy',
-    windSpeedKmH: 12,
+    condition: 'Overcast',
+    weatherCode: 3,
+    windSpeedKmH: 13,
     rainfallMm: 0,
+    apparentTemperatureC: 34.9,
+    surfacePressureHpa: 958,
     source: 'Open-Meteo Weather API',
+    locationName: 'Kathabodi (Katol)',
+    latitude: 21.1667,
+    longitude: 78.7167,
     isSimulatedFallback: false,
     fetchedAt: new Date().toISOString()
   });
@@ -134,10 +146,10 @@ export default function App() {
   const fetchCurrentWeather = async () => {
     setIsRefreshingWeather(true);
     try {
-      const activeVillage = villages.find(v => v.id === selectedVillageId);
-      const lat = activeVillage?.latitude || 21.1458;
-      const lon = activeVillage?.longitude || 79.0882;
-      const locationName = activeVillage ? `${activeVillage.name} (${activeVillage.taluka})` : 'Nagpur Rural';
+      const activeVillage = villages.find(v => v.id === selectedVillageId) || villages.find(v => v.id === 'NGP-KTB') || villages[0];
+      const lat = activeVillage?.latitude || 21.1667;
+      const lon = activeVillage?.longitude || 78.7167;
+      const locationName = activeVillage ? `${activeVillage.name} (${activeVillage.taluka})` : 'Kathabodi (Katol)';
       const data = await fetchLiveWeather(lat, lon, 'Cattle', locationName);
       setWeather(data);
     } catch (e) {
@@ -445,6 +457,7 @@ export default function App() {
         setSelectedVillageId={setSelectedVillageId}
         isOpenMobile={isMobileSidebarOpen}
         onCloseMobile={() => setIsMobileSidebarOpen(false)}
+        isDesktopCollapsed={isDesktopSidebarCollapsed}
         onOpenNewHousehold={() => setIsNewHouseholdOpen(true)}
       />
 
@@ -465,8 +478,11 @@ export default function App() {
           onOpenSearch={() => setIsSearchOpen(true)}
           onOpenNewHousehold={() => setIsNewHouseholdOpen(true)}
           pendingSyncCount={0}
-          onToggleMobileSidebar={() => setIsMobileSidebarOpen(prev => !prev)}
+          onToggleMobileSidebar={handleToggleSidebar}
           onOpenLoginModal={() => setIsLoginModalOpen(true)}
+          weather={weather}
+          onRefreshWeather={fetchCurrentWeather}
+          isRefreshingWeather={isRefreshingWeather}
         />
 
         {/* Main Content Area */}

@@ -57,7 +57,40 @@ export const TRANSLATIONS: Record<SupportedLanguage, Record<string, string>> = {
     back: 'Back',
     cancel: 'Cancel',
     save: 'Save Changes',
-    loading: 'Loading...'
+    loading: 'Loading...',
+    villageLabel: 'Village',
+    allVillages: 'All Villages',
+    search: 'Search',
+    profile: 'Profile',
+    liveWeatherOpenMeteo: 'Open-Meteo Live',
+    kathabodiWeatherTitle: 'Village Kathabodi Live Weather & Climate Advisory',
+    tempLabel: 'Temperature',
+    apparentTempLabel: 'Feels Like',
+    humidityLabel: 'Humidity',
+    windLabel: 'Wind Speed',
+    rainfallLabel: 'Rainfall',
+    pressureLabel: 'Pressure',
+    thiHeatStressLabel: 'THI Thermal Index',
+    refreshWeather: 'Refresh Open-Meteo',
+    refreshing: 'Updating...',
+    poweredByOpenMeteo: 'Powered by Open-Meteo Meteorological API',
+    normalStress: 'Normal (Safe)',
+    mildStress: 'Mild Heat Stress',
+    moderateStress: 'Moderate Heat Stress',
+    severeStress: 'Severe Heat Stress',
+    extremeDanger: 'Extreme Danger (Critical)',
+    cattleCount: 'Cattle',
+    buffaloCount: 'Buffalo',
+    inHouseholds: 'in households',
+    activeMilking: 'active milking',
+    freshDungPerDay: 'kg fresh dung / day',
+    biogasPotential: 'Biogas & compost supply',
+    referralRequired: 'Requires Vet Referral',
+    allTrackingNormal: 'All animals tracking normal',
+    addHouseholdBtn: '+ Add Household',
+    filterByBreed: 'Filter Breed',
+    allBreeds: 'All Breeds',
+    viewDetails: 'View Details'
   },
   mr: {
     appTitle: 'पशुधन विदर्भ',
@@ -115,7 +148,40 @@ export const TRANSLATIONS: Record<SupportedLanguage, Record<string, string>> = {
     back: 'मागे',
     cancel: 'रद्द करा',
     save: 'बदल जतन करा',
-    loading: 'लोड होत आहे...'
+    loading: 'लोड होत आहे...',
+    villageLabel: 'गाव',
+    allVillages: 'सर्व गावे',
+    search: 'शोधा',
+    profile: 'प्रोफाइल',
+    liveWeatherOpenMeteo: 'ओपन-मेटिओ थेट हवामान',
+    kathabodiWeatherTitle: 'कथाबोडी गाव थेट हवामान व पशुधन सल्लागार',
+    tempLabel: 'तापमान',
+    apparentTempLabel: 'भासमान तापमान',
+    humidityLabel: 'आर्द्रता (ह्युमिडिटी)',
+    windLabel: 'वाऱ्याचा वेग',
+    rainfallLabel: 'पर्जन्यवृष्टी',
+    pressureLabel: 'हवेचा दाब',
+    thiHeatStressLabel: 'उष्णता-आर्द्रता निर्देशांक (THI)',
+    refreshWeather: 'ओपन-मेटिओ अपडेट करा',
+    refreshing: 'अपडेट होत आहे...',
+    poweredByOpenMeteo: 'ओपन-मेटिओ (Open-Meteo) हवामान API द्वारे संचालित',
+    normalStress: 'सामान्य (सुरक्षित)',
+    mildStress: 'सौम्य उष्णता ताण',
+    moderateStress: 'मध्यम उष्णता ताण',
+    severeStress: 'तीव्र उष्णता ताण',
+    extremeDanger: 'अतिशय धोकादायक (गंभीर)',
+    cattleCount: 'गाई',
+    buffaloCount: 'म्हशी',
+    inHouseholds: 'कुटुंबांमध्ये',
+    activeMilking: 'सध्या दुधाळ',
+    freshDungPerDay: 'कि.ग्रॅ. ताजे शेण / दिवस',
+    biogasPotential: 'बायोगॅस व खतासाठी पुरवठा',
+    referralRequired: 'पशुवैद्यकीय तपासणी आवश्यक',
+    allTrackingNormal: 'सर्व जनावरे सामान्य स्थितीत',
+    addHouseholdBtn: '+ नवीन कुटुंब जोडा',
+    filterByBreed: 'जातीनुसार फिल्टर',
+    allBreeds: 'सर्व जाती',
+    viewDetails: 'तपशील पहा'
   },
   hi: {
     appTitle: 'पशुधन विदर्भ',
@@ -177,6 +243,347 @@ export const TRANSLATIONS: Record<SupportedLanguage, Record<string, string>> = {
   }
 };
 
-export function getTranslation(lang: SupportedLanguage, key: string): string {
-  return TRANSLATIONS[lang]?.[key] || TRANSLATIONS.en[key] || key;
+export function getTranslation(lang?: SupportedLanguage | string, key: string = ''): string {
+  const enVal = TRANSLATIONS.en[key] || key;
+  if (!lang || lang === 'en') {
+    return enVal;
+  }
+  const mrVal = TRANSLATIONS.mr?.[key] || MARATHI_DICT[enVal] || MARATHI_DICT[key];
+  if (mrVal && mrVal !== enVal) {
+    return `${enVal} (${mrVal})`;
+  }
+  return enVal;
+}
+
+/**
+ * Format any English and Marathi pair into bilingual display format:
+ * - When lang === 'en': returns "English"
+ * - When lang === 'mr': returns "English (मराठी)"
+ */
+export function bText(enText: string, mrText: string, lang?: SupportedLanguage | string): string {
+  if (!lang || lang === 'en') return enText;
+  if (!mrText) return enText;
+  // If enText already has parenthesis with mrText, return as is
+  if (enText.includes('(') && enText.includes(')')) return enText;
+  return `${enText} (${mrText})`;
+}
+
+/**
+ * Smart bilingual translator that looks up any English word/phrase in MARATHI_DICT
+ * and outputs "English (मराठी)" when lang === 'mr', or clean "English" when lang === 'en'.
+ */
+export function tr(text: string, lang?: SupportedLanguage | string): string {
+  if (!lang || lang === 'en') return text;
+  if (!text) return text;
+  if (text.includes('(') && text.includes(')')) return text; // already bilingual
+  const mr = MARATHI_DICT[text] || MARATHI_DICT[text.trim()] || MARATHI_DICT[text.toLowerCase()];
+  if (mr) {
+    return `${text} (${mr})`;
+  }
+  return text;
+}
+
+export const MARATHI_DICT: Record<string, string> = {
+  // App Titles & Navigation
+  'Urjagram': 'ऊर्जाग्राम',
+  'PashuDhan Vidarbha': 'पशुधन विदर्भ',
+  'Urjasakhi': 'ऊर्जासखी',
+  'Urjasakhi Field Desk': 'ऊर्जासखी फील्ड डेस्क',
+  'GOBARdhan Biogas': 'गोवर्धन बायोगॅस',
+  'Livestock Registry': 'पशुधन नोंदणी',
+  'Gram Panchayat Biogas': 'ग्रामपंचायत बायोगॅस',
+  'GOBARdhan piped cooking fuel': 'गोवर्धन पाईप स्वयंपाक इंधन',
+  'Biogas & Dairy Plant': 'बायोगॅस व दुग्ध संकलन',
+  'Dung & milk procurement engine': 'शेण व दूध खरेदी प्रणाली',
+  'Veterinary Portal': 'पशुवैद्यकीय दालन',
+  'Clinical exam & high-risk triage': 'तपासणी व हाय-रिस्क अलर्ट',
+  'Settings & Parameters': 'सेटिंग्ज व पॅरामीटर्स',
+  'Model constants & calibration': 'मॉडेल नियम व कॅलिब्रेशन',
+  'Field User': 'क्षेत्रीय कार्यकर्ती',
+  'Panchayat Admin': 'पंचायत प्रशासक',
+  'Plant Operator': 'बायोगॅस चालक',
+  'Veterinarian': 'पशुवैद्यक अधिकारी',
+  'System Admin': 'प्रशासक',
+  'Profile': 'प्रोफाइल',
+  'Search': 'शोधा',
+  'Village': 'गाव',
+  'All Villages': 'सर्व गावे',
+  'Kathabodi': 'कथाबोडी',
+  'Katol': 'काटोल',
+  'Nagpur': 'नागपूर',
+  'Wardha': 'वर्धा',
+  'Pardi': 'पारडी',
+  'Khursapar': 'खुरसापार',
+  'Mansar': 'मनसर',
+  'Dorli': 'डोर्ली',
+
+  // Weather & Climate
+  'Open-Meteo Live': 'ओपन-मेटिओ थेट हवामान',
+  'Open-Meteo API Live': 'ओपन-मेटिओ API थेट',
+  'Village Kathabodi Live Weather & Climate Advisory': 'कथाबोडी गाव थेट हवामान व पशुधन सल्लागार',
+  'Temperature': 'तापमान',
+  'Feels like': 'भासमान तापमान',
+  'Humidity': 'आर्द्रता',
+  'Wind': 'वारा',
+  'Wind Speed': 'वाऱ्याचा वेग',
+  'Pressure': 'हवेचा दाब',
+  'Rainfall': 'पर्जन्यवृष्टी',
+  'THI Score': 'THI निर्देशांक',
+  'THI Thermal Index': 'उष्णता निर्देशांक',
+  'Livestock Thermal State': 'पशुधन उष्णता ताण स्थिती',
+  'Refresh Open-Meteo': 'ओपन-मेटिओ अपडेट करा',
+  'Updating...': 'अपडेट होत आहे...',
+  'Normal (Safe)': 'सामान्य (सुरक्षित)',
+  'Mild Heat Stress': 'सौम्य उष्णता ताण',
+  'Moderate Heat Stress': 'मध्यम उष्णता ताण',
+  'Severe Heat Stress': 'तीव्र उष्णता ताण',
+  'Extreme Danger': 'अतिशय धोकादायक',
+  'Extreme Danger (Critical)': 'अतिशय धोकादायक (गंभीर)',
+  'Clear Sky': 'निरभ्र आकाश',
+  'Mainly Clear': 'मुख्यतः स्वच्छ',
+  'Partly Cloudy': 'अंशतः ढगाळ',
+  'Overcast': 'ढगाळ वातावरण',
+  'Foggy': 'धुके',
+  'Light Drizzle': 'हलकी रिमझिम',
+  'Moderate Rain': 'मध्यम पाऊस',
+  'Heavy Rain': 'मुसळधार पाऊस',
+  'Thunderstorm': 'वादळी पाऊस',
+
+  // KPI Cards & Livestock
+  'Total Animals': 'एकूण जनावरे',
+  'Households': 'एकूण कुटुंबे',
+  'in households': 'कुटुंबांमध्ये',
+  'Lactating Cows/Buffaloes': 'दुधाळ गाई/म्हशी',
+  'active milking': 'सध्या दुधाळ',
+  'Avg Daily Yield': 'सरासरी दैनिक दूध',
+  'Est. Fresh Dung / Day': 'अंदाजे ताजे शेण / दिवस',
+  'kg fresh dung / day': 'कि.ग्रॅ. ताजे शेण / दिवस',
+  'Biogas & compost supply': 'बायोगॅस व खतासाठी पुरवठा',
+  'Monitoring Risk Level': 'आरोग्य जोखीम स्तर',
+  'Veterinary Flags': 'पशुवैद्यकीय अलर्ट',
+  'Requires Vet Referral': 'पशुवैद्यकीय तपासणी आवश्यक',
+  'All animals tracking normal': 'सर्व जनावरे सामान्य स्थितीत',
+  'Normal': 'सामान्य',
+  'Monitor': 'निरीक्षण',
+  'Referral': 'रेफरल',
+  'Cattle': 'गाई',
+  'Buffalo': 'म्हशी',
+  'Other': 'इतर',
+
+  // Directory, Actions & Form Labels
+  'Register Farmer Household & Livestock': 'शेतकरी कुटुंब व जनावरांची नोंदणी',
+  'Pashu Sakhi Field Desk': 'पशु सखी फील्ड डेस्क',
+  'Household Information': 'कुटुंबाची माहिती',
+  'Head of Household Full Name': 'कुटुंब प्रमुखाचे पूर्ण नाव',
+  'Mobile Number': 'मोबाईल नंबर',
+  'Aadhaar (Last 4 Digits)': 'आधार (शेवटचे ४ अंक)',
+  'Residential Address / Wasti': 'निवासी पत्ता / वस्ती',
+  'SHG / Bachat Gat Name': 'बचत गटाचे नाव',
+  'Livestock Animals to Register': 'नोंदणी करायची जनावरे',
+  'Number of Cattle / Buffaloes': 'गाई/म्हशींची संख्या',
+  'Animal Details': 'जनावरांचा तपशील',
+  'Species': 'प्रजाती',
+  'Sex': 'लिंग',
+  'Female': 'मादी',
+  'Male': 'नर',
+  'Breed': 'जात (नस्ल)',
+  'Gaolao': 'गावळाऊ',
+  'Gir': 'गीर',
+  'Sahiwal': 'साहिवाल',
+  'Khillari': 'खिल्लार',
+  'Nagpuri': 'नागपुरी',
+  'Murrah': 'मुर्रा',
+  'Pandharpuri': 'पंढरपुरी',
+  'Crossbred HF': 'क्रॉस ब्रीड HF',
+  'Crossbred Jersey': 'क्रॉस ब्रीड जर्सी',
+  'Local / Non-descript': 'गावरान / स्थानिक',
+  'Indigenous / Non-Descript': 'स्थानिक देशी जात',
+  'Age': 'वय',
+  'Years': 'वर्षे',
+  'Months': 'महिने',
+  'Tag Number': 'कान टॅग क्रमांक',
+  'Nickname': 'नाव',
+  'Lactation Status': 'वेताची स्थिती',
+  'Lactating': 'दुधाळ',
+  'Dry': 'आटलेली',
+  'Heifer': 'कालवड',
+  'Pregnant & Lactating': 'गाभण व दुधाळ',
+  'Pregnant Dry': 'गाभण व आटलेली',
+  'Not Pregnant': 'गाभण नाही',
+  'Confirmed Pregnant': 'गाभण निश्चित',
+  'Housing Type': 'गोठ्याचा प्रकार',
+  'Kaccha': 'कच्चा',
+  'Pucca': 'पक्का',
+  'Semi-Pucca': 'अर्ध-पक्का',
+  'Open Paddock': 'मोकळा गोठा',
+  'Flooring Type': 'जमिनीचा प्रकार',
+  'Brick / Stone': 'दगड / वीट',
+  'Rubber Mats': 'रबर मॅट्स',
+  'Concrete': 'काँक्रीट',
+  'Compacted Earth / Mud': 'माती / गच',
+  'Body Condition Score': 'शारीरिक स्थिती गुण (BCS)',
+  'Observed Milk Yield': 'प्रत्यक्ष दूध उत्पादन',
+  'Expected Milk Range': 'अपेक्षित दूध मर्यादा',
+  'Observed Dung (kg/day)': 'प्रत्यक्ष शेण (कि.ग्रॅ./दिवस)',
+  'Expected Dung Range': 'अपेक्षित शेण मर्यादा',
+  'Drinking Water (Liters)': 'पिण्याचे पाणी (लिटर)',
+  'Green Fodder (kg)': 'हिरवा चारा (कि.ग्रॅ.)',
+  'Dry Fodder (kg)': 'सुका चारा (कि.ग्रॅ.)',
+  'Concentrate (kg)': 'पशुखाद्य/पेंड (कि.ग्रॅ.)',
+  'Mineral Mixture (grams)': 'खनिज मिश्रण (ग्रॅम)',
+  '+ Register Household': '+ नवीन कुटुंब नोंदणी',
+  '+ Add Animal': '+ नवीन जनावर जोडा',
+  '+ Record Observation': '+ नवीन निरीक्षण नोंदवा',
+  'Save Observation': 'निरीक्षण जतन करा',
+  'Save Changes': 'बदल जतन करा',
+  'Cancel': 'रद्द करा',
+  'Back': 'मागे',
+  'View Details': 'तपशील पहा',
+  'Households in Village': 'गावातील कुटुंबे',
+  'Livestock Animals': 'कुटुंबातील जनावरे',
+  'Filter Breed': 'जातीनुसार फिल्टर',
+  'All Breeds': 'सर्व जाती',
+  'All Breeds (Any)': 'सर्व जाती (कोणतीही)',
+  'Herd Size': 'कळपाचा आकार',
+  'Herd Size (No. of Cows)': 'जनावरांची संख्या',
+  'All Herd Sizes (Any)': 'सर्व संख्या (कोणतीही)',
+  'Cow Gender / Herd Type': 'लिंग / कळप प्रकार',
+  'All Genders (Any)': 'सर्व लिंग (कोणतेही)',
+  'Female Only (Dairy Cows / Milking)': 'फक्त मादी (दुधाळ गाई/म्हशी)',
+  'Male Only (Draft Bullocks)': 'फक्त नर (कामाचे बैल)',
+  'Mixed (Both Male & Female)': 'मिश्र (नर व मादी दोन्ही)',
+  'Reset All Filters': 'सर्व फिल्टर्स पूर्ववत करा',
+  'Clear All Filters': 'फिल्टर्स काढा',
+  'Show Head:': 'कुटुंब संख्या:',
+  'Active Filters:': 'लागू केलेले फिल्टर्स:',
+  'Add Household': '+ नवीन कुटुंब जोडा',
+  'Scan / View QR Code': 'QR कोड स्कॅन / पहा',
+  'Veterinary Assessment Recommended': 'पशुवैद्यकीय तपासणी आवश्यक',
+  'Export Records (JSON/CSV)': 'डेटा एक्सपोर्ट करा',
+  'Offline Sync Ready': 'ऑफलाईन डेटा तयार',
+  'Firebase Cloud Sync': 'फायरबेस क्लाउड डेटा सिंक',
+  'Instant Realtime Sync': 'थेट रिअल-टाईम सिंक',
+  'Seed Verified Vidarbha Data': 'विदर्भ प्रात्यक्षिक डेटा भरा',
+  'Synced': 'सिंक झाले',
+  'Offline Baseline': 'ऑफलाईन बेसलाईन',
+  'Live': 'थेट',
+  'Gram Panchayat GOBARdhan Portal': 'ग्रामपंचायत गोवर्धन पोर्टल',
+  'Live Cattle/Buffaloes': 'पशुधन (गाई/म्हशी)',
+  'Can our village produce & sell enough cow dung for a piped biogas plant?': 'आपले गाव पाईप बायो गॅस प्रकल्पासाठी पुरेसे शेण पुरवू शकते का?',
+  'Plant Viability Score': 'प्रकल्प व्यवहार्यता गुण',
+  'Highly Viable & Sustainable': 'अत्यंत व्यवहार्य व शाश्वत',
+  'Viable with Buffer': 'बफरसह व्यवहार्य',
+  'Feedstock Deficit Risk': 'कच्चा माल तुटवडा जोखीम',
+  'Generate Gram Sabha AI Report': 'ग्रामसभा AI अहवाल तयार करा',
+  'Daily Dung Supply': 'दैनिक शेण पुरवठा',
+  'Piped Gas Coverage': 'पाईप गॅस व्याप्ती',
+  'LPG Replaced': 'एलपीजी सिलिंडर बचत',
+  'Bio-Slurry Output': 'सेंद्रिय स्लरी खत उत्पादन',
+  'Monthly Net Surplus': 'मासिक निव्वळ नफा',
+  'Biogas Plant Parameters & Sliders': 'बायोगॅस प्रकल्प मापदंड व सिम्युलेटर',
+  'Target Connected Households': 'जोडलेली लक्ष्य कुटुंबे',
+  'Dung Purchase Price (₹/kg)': 'शेण खरेदी दर (रु./कि.ग्रॅ.)',
+  'Monthly Gas Tariff (₹/house)': 'मासिक गॅस शुल्क (रु./घर)',
+  'Bio-Slurry Price (₹/kg)': 'बायो-स्लरी विक्री दर (रु./कि.ग्रॅ.)',
+  'Collection Efficiency (%)': 'संकलन कार्यक्षमता (%)',
+  'Monthly Economics (INR)': 'मासिक आर्थिक ताळेबंद (रुपये)',
+  'Gram Panchayat Key Findings': 'ग्रामपंचायत मुख्य निष्कर्ष',
+  'Piped Gas Tariff Revenue': 'पाईप गॅस महसूल',
+  'Organic Bio-Slurry Sales': 'सेंद्रिय स्लरी विक्री',
+  'Dung Procurement Cost paid to SHG Farmers': 'शेतकऱ्यांना शेण खरेदी खर्च',
+  'Operator Honorarium & Plant Maintenance': 'ऑपरेटर मानधन व देखभाल',
+  'Biogas & Dairy Hub Operator': 'बायोगॅस व डेअरी संकलन केंद्र',
+  'Biogas Plant & Dairy Procurement Hub': 'बायोगॅस प्रकल्प व डेअरी संकलन केंद्र',
+  'Live Intake & Quality Grading Desk': 'थेट आवक व प्रतवारी डेस्क',
+  'Split View': 'संयुक्त दृश्य (दोन्ही)',
+  'Cow Dung': 'शेणखत',
+  'Dairy Milk': 'डेअरी दूध',
+  'Cow Dung Intake (Biogas Digester)': 'शेणखत आवक नोंद (बायोगॅस)',
+  'Dairy Milk Intake & Chilling Desk': 'डेअरी दूध संकलन व शीतकरण डेस्क',
+  'Feedstock Procurement': 'कच्चा माल खरेदी',
+  'Collection & Fat Analysis': 'संकलन व फॅट तपासणी',
+  'Search Cow Tag / Owner / HH-ID:': 'टॅग / शेतकरी / कुटुंब आयडी शोधा:',
+  'Search Cow Tag / Farmer / HH-ID:': 'टॅग / शेतकरी / कुटुंब आयडी शोधा:',
+  '5-Block Quality Grading:': '५-टप्पा गुणवत्ता प्रतवारी:',
+  'Delivered Weight:': 'वजन (कि.ग्रॅ.):',
+  'Quantity (L):': 'दूध प्रमाण (लिटर):',
+  'Net Payout': 'निव्वळ देय रक्कम',
+  'Record Dung Intake & Issue Receipt': 'शेण नोंदवा व पावती द्या',
+  'Record Milk Intake & Issue Receipt': 'दूध नोंदवा व पावती द्या',
+  'Dung Procured': 'एकूण संकलित शेण',
+  'Milk Procured': 'एकूण संकलित दूध',
+  'Avg Milk Quality': 'सरासरी दूध गुणवत्ता',
+  'Disbursed:': 'वितरित रक्कम:',
+  'Plant Survival & Break-Even': 'प्रकल्प शाश्वतता व नफा-तोटा',
+  'Dung Procurement Logs': 'शेण संकलन नोंदी',
+  'Milk Procurement Logs': 'दूध संकलन नोंदी',
+  'Village Herd Health Correlation': 'गाव पशुधन आरोग्य सहसंबंध',
+  'Seasonal Dung Supply Forecast': 'हंगामी शेण पुरवठा अंदाज',
+  'Receipt ID': 'पावती क्र.',
+  'Date / Time': 'दिनांक / वेळ',
+  'Date / Session': 'दिनांक / सत्र',
+  'Farmer & Household': 'शेतकरी व कुटुंब',
+  'Weight (kg)': 'वजन (कि.ग्रॅ.)',
+  '5-Block Quality': '५-टप्पा गुणवत्ता',
+  'Rate (₹/kg)': 'दर (रु./कि.ग्रॅ.)',
+  'Rate (₹/L)': 'दर (रु./लिटर)',
+  'Amount Paid': 'दिलेली रक्कम',
+  'Collector': 'संकलक',
+  'Session': 'सत्र',
+  'Morning': 'सकाळ',
+  'Evening': 'संध्याकाळ',
+  'Poor': 'कमी प्रत',
+  'Low': 'मध्यम कमी',
+  'Standard': 'मानक / उत्तम',
+  'Good': 'चांगली प्रत',
+  'Optimal': 'उत्कृष्ट',
+  'Premium': 'प्रीमियम',
+  'Sour/Rejected': 'आंबलेले/नाकारलेले',
+  'Low Fat': 'कमी फॅट',
+  'High Fat': 'जास्त फॅट',
+  'Log Daily Dung Purchase': 'दैनिक शेण खरेदी नोंद',
+  'Log Daily Milk Collection': 'दैनिक दूध संकलन नोंद',
+  'Thermal Heat Index': 'हवामान उष्णता निर्देशांक (THI)',
+  'Print Brief': 'संक्षिप्त प्रत प्रिंट करा',
+  '10-Yr Survival Index': '१०-वर्षे प्रकल्प शाश्वतता निर्देशांक'
+};
+
+export function getWeatherConditionTranslation(condition: string, lang?: SupportedLanguage | string): string {
+  if (!lang || lang === 'en') return condition;
+  const mr = MARATHI_DICT[condition] || condition;
+  return `${condition} (${mr})`;
+}
+
+export function getHeatStressCategoryTranslation(category: string, lang?: SupportedLanguage | string): string {
+  let enLabel = 'Normal (Safe)';
+  let mrLabel = 'सामान्य (सुरक्षित)';
+
+  switch (category) {
+    case 'NORMAL':
+      enLabel = 'Normal (Safe)';
+      mrLabel = 'सामान्य (सुरक्षित)';
+      break;
+    case 'MILD_STRESS':
+      enLabel = 'Mild Heat Stress';
+      mrLabel = 'सौम्य उष्णता ताण';
+      break;
+    case 'MODERATE_STRESS':
+      enLabel = 'Moderate Heat Stress';
+      mrLabel = 'मध्यम उष्णता ताण';
+      break;
+    case 'SEVERE_STRESS':
+      enLabel = 'Severe Heat Stress';
+      mrLabel = 'तीव्र उष्णता ताण';
+      break;
+    case 'EXTREME_DANGER':
+      enLabel = 'Extreme Danger';
+      mrLabel = 'अतिशय धोकादायक';
+      break;
+    default:
+      enLabel = category.replace(/_/g, ' ');
+      mrLabel = category;
+  }
+
+  if (!lang || lang === 'en') return enLabel;
+  return `${enLabel} (${mrLabel})`;
 }

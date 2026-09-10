@@ -73,11 +73,12 @@ async function startServer() {
     res.json({ status: 'ok', time: new Date().toISOString() });
   });
 
-  // Weather Endpoint via Open-Meteo
+  // Weather Endpoint via Open-Meteo for Village Kathabodi (Katol, Nagpur)
   app.get('/api/weather', async (req, res) => {
     try {
-      const lat = parseFloat(req.query.lat as string) || 21.1458; // Default Nagpur
-      const lon = parseFloat(req.query.lon as string) || 79.0882;
+      const lat = parseFloat(req.query.lat as string) || 21.1667; // Village Kathabodi (Katol, Nagpur)
+      const lon = parseFloat(req.query.lon as string) || 78.7167;
+      const locationName = (req.query.locationName as string) || 'Kathabodi (Katol)';
 
       const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,rain,weather_code,wind_speed_10m,wind_direction_10m,surface_pressure&timezone=auto`;
       const response = await fetch(url);
@@ -139,6 +140,7 @@ async function startServer() {
         surfacePressureHpa: pressure,
         isSimulatedFallback: false,
         source: 'Open-Meteo Weather API',
+        locationName,
         latitude: lat,
         longitude: lon,
         fetchedAt: new Date().toISOString()
@@ -152,6 +154,7 @@ async function startServer() {
         thi: 83.2,
         heatStressCategory: 'MODERATE_STRESS',
         condition: 'Warm / Partly Cloudy (Offline Baseline)',
+        locationName: (req.query.locationName as string) || 'Kathabodi (Katol)',
         windSpeedKmH: 12.0,
         rainfallMm: 0,
         isSimulatedFallback: true,

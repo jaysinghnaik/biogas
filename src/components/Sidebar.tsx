@@ -15,6 +15,7 @@ import {
   Layers
 } from 'lucide-react';
 import { UserRole, UserProfile, Village, SupportedLanguage } from '../types';
+import { bText } from '../services/translations';
 
 interface SidebarProps {
   currentRole: UserRole;
@@ -30,6 +31,7 @@ interface SidebarProps {
   setSelectedVillageId: (id: string) => void;
   isOpenMobile: boolean;
   onCloseMobile: () => void;
+  isDesktopCollapsed?: boolean;
   onOpenNewHousehold?: () => void;
 }
 
@@ -47,6 +49,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
   setSelectedVillageId,
   isOpenMobile,
   onCloseMobile,
+  isDesktopCollapsed = false,
   onOpenNewHousehold
 }) => {
 
@@ -60,36 +63,36 @@ export const Sidebar: React.FC<SidebarProps> = ({
   }> = [
     {
       id: 'dashboard',
-      label: 'Urjasakhi',
-      subtext: 'Village livestock & biogas field desk',
+      label: bText('Urjasakhi', 'ऊर्जासखी', currentLang),
+      subtext: bText('Village livestock & biogas field desk', 'ग्राम पशुधन व बायोगॅस नोंदणी', currentLang),
       icon: ClipboardCheck,
       role: 'shg_worker' as UserRole
     },
     {
       id: 'panchayat-biogas',
-      label: 'Gram Panchayat Biogas',
-      subtext: 'GOBARdhan piped cooking fuel',
+      label: bText('Gram Panchayat Biogas', 'ग्रामपंचायत बायोगॅस', currentLang),
+      subtext: bText('GOBARdhan piped cooking fuel', 'गोवर्धन पाईप स्वयंपाक इंधन', currentLang),
       icon: Flame,
       role: 'panchayat_admin' as UserRole
     },
     {
       id: 'plant-procurement',
-      label: 'Biogas & Dairy Plant',
-      subtext: 'Dung & milk procurement engine',
+      label: bText('Biogas & Dairy Plant', 'बायोगॅस व दुग्ध संकलन', currentLang),
+      subtext: bText('Dung & milk procurement engine', 'शेण व दूध खरेदी प्रणाली', currentLang),
       icon: Factory,
       role: 'biogas_operator' as UserRole
     },
     {
       id: 'vet-queue',
-      label: 'Veterinary Portal',
-      subtext: 'Clinical exam & high-risk triage',
+      label: bText('Veterinary Portal', 'पशुवैद्यकीय दालन', currentLang),
+      subtext: bText('Clinical exam & high-risk triage', 'तपासणी व हाय-रिस्क अलर्ट', currentLang),
       icon: Stethoscope,
       role: 'veterinarian' as UserRole
     },
     {
       id: 'admin-params',
-      label: 'Settings & Parameters',
-      subtext: 'Model constants & calibration',
+      label: bText('Settings & Parameters', 'सेटिंग्ज व पॅरामीटर्स', currentLang),
+      subtext: bText('Model constants & calibration', 'मॉडेल नियम व कॅलिब्रेशन', currentLang),
       icon: Settings,
       role: 'admin' as UserRole
     }
@@ -104,12 +107,12 @@ export const Sidebar: React.FC<SidebarProps> = ({
   // Human-readable friendly role badge label
   const getRoleBadgeLabel = (role: UserRole) => {
     switch (role) {
-      case 'shg_worker': return 'Field User';
-      case 'panchayat_admin': return 'Panchayat Admin';
-      case 'biogas_operator': return 'Plant Lead';
-      case 'veterinarian': return 'Vet Expert';
-      case 'admin': return 'System Admin';
-      default: return 'Field User';
+      case 'shg_worker': return bText('Field User', 'क्षेत्रीय कार्यकर्ती', currentLang);
+      case 'panchayat_admin': return bText('Panchayat Admin', 'पंचायत प्रशासक', currentLang);
+      case 'biogas_operator': return bText('Plant Lead', 'प्लँट प्रमुख', currentLang);
+      case 'veterinarian': return bText('Vet Expert', 'पशुवैद्यक तज्ज्ञ', currentLang);
+      case 'admin': return bText('System Admin', 'सिस्टम अ‍ॅडमिन', currentLang);
+      default: return bText('Field User', 'क्षेत्रीय कार्यकर्ती', currentLang);
     }
   };
 
@@ -124,9 +127,10 @@ export const Sidebar: React.FC<SidebarProps> = ({
       )}
 
       <aside className={`
-        fixed top-0 left-0 bottom-0 z-50 w-72 bg-slate-900 text-white flex flex-col border-r border-slate-800 shadow-xl transition-transform duration-300 ease-in-out
-        lg:translate-x-0 lg:sticky lg:top-0 lg:h-screen lg:max-h-screen lg:z-30 shrink-0
-        ${isOpenMobile ? 'translate-x-0' : '-translate-x-full'}
+        fixed top-0 left-0 bottom-0 z-50 bg-slate-900 text-white flex flex-col border-r border-slate-800 shadow-xl transition-all duration-300 ease-in-out
+        lg:sticky lg:top-0 lg:h-screen lg:max-h-screen lg:z-30 shrink-0
+        ${isDesktopCollapsed ? 'lg:-translate-x-full lg:w-0 lg:opacity-0 lg:overflow-hidden' : 'lg:translate-x-0 lg:w-72 lg:opacity-100'}
+        ${isOpenMobile ? 'w-72 translate-x-0' : '-translate-x-full'}
       `}>
         
         {/* Top Branding Section */}
@@ -137,15 +141,15 @@ export const Sidebar: React.FC<SidebarProps> = ({
             </div>
             <div>
               <div className="flex items-center space-x-1.5">
-                <span className="font-extrabold text-white text-base tracking-tight">Urjagram</span>
+                <span className="font-extrabold text-white text-base tracking-tight">{bText('Urjagram', 'ऊर्जाग्राम', currentLang)}</span>
               </div>
-              <p className="text-[11px] text-slate-400">Biogas & Livestock Portal</p>
+              <p className="text-[11px] text-slate-400">{bText('Biogas & Livestock Portal', 'बायोगॅस व पशुधन पोर्टल', currentLang)}</p>
             </div>
           </div>
 
           <button 
             onClick={onCloseMobile}
-            className="lg:hidden text-slate-400 hover:text-white p-1"
+            className="lg:hidden text-slate-400 hover:text-white p-1 cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -155,7 +159,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
         <div className="flex-1 overflow-y-auto p-3.5 space-y-1">
           <div className="px-2 py-1 mb-1">
             <span className="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">
-              Navigation Menu
+              {bText('Navigation Menu', 'नेव्हिगेशन मेन्यू', currentLang)}
             </span>
           </div>
 
@@ -244,7 +248,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 onClick={onOpenLoginModal}
                 className="text-[10px] text-amber-400 hover:text-amber-300 font-semibold cursor-pointer"
               >
-                Switch Role
+                {bText('Switch Role', 'भूमिका बदला', currentLang)}
               </button>
             </div>
 

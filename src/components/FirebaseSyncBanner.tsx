@@ -10,14 +10,16 @@ import {
   Users,
   Layers
 } from 'lucide-react';
-import { Village, Household, Animal } from '../types';
+import { Village, Household, Animal, SupportedLanguage } from '../types';
 import { seed100HouseholdsToFirestore } from '../services/firebaseDb';
+import { bText } from '../services/translations';
 
 interface FirebaseSyncBannerProps {
   villages: Village[];
   households: Household[];
   animals: Animal[];
   isFirestoreConnected: boolean;
+  currentLang?: SupportedLanguage;
   onDataSeeded?: () => void;
 }
 
@@ -26,6 +28,7 @@ export const FirebaseSyncBanner: React.FC<FirebaseSyncBannerProps> = ({
   households,
   animals,
   isFirestoreConnected,
+  currentLang = 'en',
   onDataSeeded
 }) => {
   const [isSeeding, setIsSeeding] = useState(false);
@@ -46,7 +49,11 @@ export const FirebaseSyncBanner: React.FC<FirebaseSyncBannerProps> = ({
         setProgressPercent(pct);
       });
 
-      setStatusMessage(`Successfully created and stored ${result.householdCount} sample households with ${result.animalCount} cattle in Firebase Firestore!`);
+      setStatusMessage(bText(
+        `Successfully created and stored ${result.householdCount} sample households with ${result.animalCount} cattle in Firebase Firestore!`,
+        `फायरबेस फायरस्टोरमध्ये ${result.householdCount} नमुना कुटुंबे व ${result.animalCount} जनावरे यशस्वीरित्या साठवले!`,
+        currentLang
+      ));
       if (onDataSeeded) {
         onDataSeeded();
       }
@@ -74,14 +81,14 @@ export const FirebaseSyncBanner: React.FC<FirebaseSyncBannerProps> = ({
           <div>
             <div className="flex flex-wrap items-center gap-2">
               <h3 className="font-bold text-white text-sm sm:text-base">
-                Firebase Firestore Cloud Database
+                {bText('Firebase Firestore Cloud Database', 'फायरबेस क्लाऊड डेटाबेस', currentLang)}
               </h3>
               <span className="inline-flex items-center space-x-1 bg-emerald-500/20 text-emerald-300 text-[11px] font-bold px-2.5 py-0.5 rounded-full border border-emerald-500/40">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                <span>Live Synced</span>
+                <span>{bText('Live Synced', 'थेट जोडलेले', currentLang)}</span>
               </span>
               <span className="bg-indigo-500/20 text-indigo-300 text-[10px] px-2 py-0.5 rounded font-mono border border-indigo-500/30">
-                100 Houses Dataset
+                {bText('100 Houses Dataset', '१०० कुटुंबे डेटासेट', currentLang)}
               </span>
             </div>
             
@@ -89,16 +96,16 @@ export const FirebaseSyncBanner: React.FC<FirebaseSyncBannerProps> = ({
               <span className="flex items-center space-x-1">
                 <Building2 className="w-3.5 h-3.5 text-amber-400" />
                 <span className="font-semibold text-white">{households.length}</span>
-                <span className="text-slate-400">Households in Registry</span>
+                <span className="text-slate-400">{bText('Households in Registry', 'नोंदणीकृत कुटुंबे', currentLang)}</span>
               </span>
               <span>•</span>
               <span className="flex items-center space-x-1">
                 <Users className="w-3.5 h-3.5 text-emerald-400" />
                 <span className="font-semibold text-white">{animals.length}</span>
-                <span className="text-slate-400">Cattle & Buffalo Head</span>
+                <span className="text-slate-400">{bText('Cattle & Buffalo Head', 'गाई व म्हशी संख्या', currentLang)}</span>
               </span>
               <span>•</span>
-              <span className="text-slate-400">Vidarbha Agro-Climatic Zone</span>
+              <span className="text-slate-400">{bText('Vidarbha Agro-Climatic Zone', 'विदर्भ कृषी-हवामान क्षेत्र', currentLang)}</span>
             </p>
           </div>
         </div>
@@ -115,7 +122,7 @@ export const FirebaseSyncBanner: React.FC<FirebaseSyncBannerProps> = ({
             ) : (
               <Sparkles className="w-4 h-4 text-slate-950" />
             )}
-            <span>{isSeeding ? 'Writing to Firestore...' : 'Generate / Store 100 Sample Houses'}</span>
+            <span>{isSeeding ? bText('Writing to Firestore...', 'फायरबेसवर लिहित आहे...', currentLang) : bText('Generate / Store 100 Sample Houses', '१०० नमुना कुटुंबे तयार व साठवा', currentLang)}</span>
           </button>
         </div>
 

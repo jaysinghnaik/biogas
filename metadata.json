@@ -1,5 +1,5 @@
 {
-  "name": "PashuDhan Vidarbha Livestock Monitor",
+  "name": "Urjagram Vidarbha",
   "description": "Urjagram Vidarbha - Village livestock monitoring, Urjasakhi field desk, Gram Panchayat biogas plant piped cooking fuel, and dairy procurement portal.",
   "requestFramePermissions": ["geolocation"],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
