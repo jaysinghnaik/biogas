@@ -22,7 +22,9 @@ import {
   INITIAL_MODEL_PARAMETERS,
   INITIAL_USER_PROFILES,
   INITIAL_DUNG_PROCUREMENT,
-  INITIAL_MILK_PROCUREMENT
+  INITIAL_MILK_PROCUREMENT,
+  KATLABODI_ALL_103_HOUSEHOLDS,
+  KATLABODI_85_ANIMALS
 } from './services/seedData';
 import { fetchLiveWeather } from './services/weatherService';
 import { 
@@ -55,19 +57,59 @@ export default function App() {
   const [villages, setVillages] = useState<Village[]>(INITIAL_VILLAGES);
   const [households, setHouseholds] = useState<Household[]>(() => {
     const saved = localStorage.getItem('pashudhan_households');
-    return saved ? JSON.parse(saved) : INITIAL_HOUSEHOLDS;
+    if (saved) {
+      try {
+        const parsed = JSON.parse(saved) as Household[];
+        if (parsed.some(h => h.id === 'H-103') && parsed.length >= 100) {
+          return parsed;
+        }
+      } catch (e) {
+        console.error(e);
+      }
+    }
+    return INITIAL_HOUSEHOLDS;
   });
   const [animals, setAnimals] = useState<Animal[]>(() => {
     const saved = localStorage.getItem('pashudhan_animals');
-    return saved ? JSON.parse(saved) : INITIAL_ANIMALS;
+    if (saved) {
+      try {
+        const parsed = JSON.parse(saved) as Animal[];
+        if (parsed.some(a => a.id === 'ANM-KTB-185') && parsed.length >= 85) {
+          return parsed;
+        }
+      } catch (e) {
+        console.error(e);
+      }
+    }
+    return INITIAL_ANIMALS;
   });
   const [observations, setObservations] = useState<AnimalObservation[]>(() => {
     const saved = localStorage.getItem('pashudhan_observations');
-    return saved ? JSON.parse(saved) : INITIAL_OBSERVATIONS;
+    if (saved) {
+      try {
+        const parsed = JSON.parse(saved) as AnimalObservation[];
+        if (parsed.some(o => o.id === 'OBS-KTB-H01-01')) {
+          return parsed;
+        }
+      } catch (e) {
+        console.error(e);
+      }
+    }
+    return INITIAL_OBSERVATIONS;
   });
   const [vetFlags, setVetFlags] = useState<VeterinaryFlag[]>(() => {
     const saved = localStorage.getItem('pashudhan_vet_flags');
-    return saved ? JSON.parse(saved) : INITIAL_VET_FLAGS;
+    if (saved) {
+      try {
+        const parsed = JSON.parse(saved) as VeterinaryFlag[];
+        if (parsed.some(f => f.id === 'FLAG-KTB-20260814-01')) {
+          return parsed;
+        }
+      } catch (e) {
+        console.error(e);
+      }
+    }
+    return INITIAL_VET_FLAGS;
   });
   const [modelParameters, setModelParameters] = useState<ModelParameter[]>(() => {
     const saved = localStorage.getItem('pashudhan_model_parameters');
@@ -75,11 +117,31 @@ export default function App() {
   });
   const [dungProcurementLogs, setDungProcurementLogs] = useState<DungProcurementRecord[]>(() => {
     const saved = localStorage.getItem('pashudhan_dung_procurement');
-    return saved ? JSON.parse(saved) : INITIAL_DUNG_PROCUREMENT;
+    if (saved) {
+      try {
+        const parsed = JSON.parse(saved) as DungProcurementRecord[];
+        if (parsed.some(d => d.id === 'DUNG-KTB-20260814-01')) {
+          return parsed;
+        }
+      } catch (e) {
+        console.error(e);
+      }
+    }
+    return INITIAL_DUNG_PROCUREMENT;
   });
   const [milkProcurementLogs, setMilkProcurementLogs] = useState<MilkProcurementRecord[]>(() => {
     const saved = localStorage.getItem('pashudhan_milk_procurement');
-    return saved ? JSON.parse(saved) : INITIAL_MILK_PROCUREMENT;
+    if (saved) {
+      try {
+        const parsed = JSON.parse(saved) as MilkProcurementRecord[];
+        if (parsed.some(m => m.id === 'MILK-KTB-20260814-01')) {
+          return parsed;
+        }
+      } catch (e) {
+        console.error(e);
+      }
+    }
+    return INITIAL_MILK_PROCUREMENT;
   });
 
   // User & Persona Authentication (Always Logged In with instant Persona Switcher)
@@ -175,7 +237,9 @@ export default function App() {
       // Realtime listener for households
       unsubHouseholds = subscribeHouseholds((remoteHouseholds) => {
         if (remoteHouseholds && remoteHouseholds.length > 0) {
-          setHouseholds(remoteHouseholds);
+          const existingIds = new Set(remoteHouseholds.map(h => h.id));
+          const missingKatlabodi = KATLABODI_ALL_103_HOUSEHOLDS.filter(k => !existingIds.has(k.id));
+          setHouseholds([...remoteHouseholds, ...missingKatlabodi]);
         } else {
           // If empty, auto-seed 100 sample households to Firestore
           seed100HouseholdsToFirestore(villages).catch(err => {
@@ -187,7 +251,9 @@ export default function App() {
       // Realtime listener for animals
       unsubAnimals = subscribeAnimals((remoteAnimals) => {
         if (remoteAnimals && remoteAnimals.length > 0) {
-          setAnimals(remoteAnimals);
+          const existingIds = new Set(remoteAnimals.map(a => a.id));
+          const missingKatlabodi = KATLABODI_85_ANIMALS.filter(k => !existingIds.has(k.id));
+          setAnimals([...remoteAnimals, ...missingKatlabodi]);
         }
       });
     }

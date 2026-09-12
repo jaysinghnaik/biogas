@@ -1,20 +1,12 @@
 import React, { useState } from 'react';
 import { 
-  Settings, 
   Sliders, 
-  Save, 
-  RefreshCw, 
   FileText, 
-  ShieldCheck, 
   Download, 
-  Upload, 
-  ArrowLeft,
-  AlertTriangle,
-  CheckCircle2,
-  Database
+  ArrowLeft
 } from 'lucide-react';
 import { ModelParameter, SupportedLanguage } from '../types';
-import { getTranslation } from '../services/translations';
+import { bText } from '../services/translations';
 
 interface AdminModelParametersProps {
   parameters: ModelParameter[];
@@ -70,7 +62,7 @@ export const AdminModelParameters: React.FC<AdminModelParametersProps> = ({
           className="flex items-center space-x-2 text-slate-600 hover:text-emerald-800 text-sm font-semibold transition"
         >
           <ArrowLeft className="w-4 h-4" />
-          <span>{getTranslation(currentLang, 'back')} to Overview</span>
+          <span>{bText('Back to Overview', 'मुख्य पृष्ठावर परत जा', currentLang)}</span>
         </button>
 
         <div className="flex items-center space-x-2">
@@ -79,7 +71,7 @@ export const AdminModelParameters: React.FC<AdminModelParametersProps> = ({
             className="flex items-center space-x-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs px-3 py-1.5 rounded-lg font-medium border border-slate-300 transition"
           >
             <Download className="w-3.5 h-3.5" />
-            <span>Export Backup (JSON)</span>
+            <span>{bText('Export Backup (JSON)', 'डेटा बॅकअप (JSON)', currentLang)}</span>
           </button>
         </div>
       </div>
@@ -90,24 +82,28 @@ export const AdminModelParameters: React.FC<AdminModelParametersProps> = ({
           <div>
             <div className="flex items-center space-x-2">
               <span className="bg-indigo-500 text-white text-xs px-2 py-0.5 rounded font-extrabold uppercase">
-                Model Parameter Calibration
+                {bText('Model Parameter Calibration', 'गणितीय मॉडेल मापदंड कॅलिब्रेशन', currentLang)}
               </span>
               <span className="text-indigo-200 text-xs">
-                Empirical Research Configurator
+                {bText('Empirical Research Configurator', 'क्षेत्रीय संशोधन संरचना', currentLang)}
               </span>
             </div>
             <h1 className="text-2xl sm:text-3xl font-extrabold mt-1 text-white">
-              Biological Constants & Calibration Engine
+              {bText('Biological Constants & Calibration Engine', 'जैविक स्थिरांक व कॅलिब्रेशन इंजिन', currentLang)}
             </h1>
-            <p className="text-xs sm:text-sm text-indigo-200 mt-1 max-w-2xl">
-              Equations are treated as configurable field models, not hardcoded dogmas. Livestock researchers can adjust coefficients based on ongoing field calibrations.
+            <p className="text-xs sm:text-sm text-indigo-200 mt-1 max-w-2xl leading-relaxed">
+              {bText(
+                'Equations are treated as configurable field models, not hardcoded dogmas. Livestock researchers can adjust coefficients based on ongoing field calibrations.',
+                'सर्व समीकरणे लवचिक व बदलण्यायोग्य आहेत. संशोधक प्रत्यक्ष क्षेत्रीय निरीक्षणांवर आधारित गुणांक समायोजित करू शकतात.',
+                currentLang
+              )}
             </p>
           </div>
 
           <div className="bg-indigo-900/60 p-3.5 rounded-xl border border-indigo-700 text-xs">
-            <span className="text-indigo-300 block">Total Active Parameters</span>
+            <span className="text-indigo-300 block">{bText('Total Active Parameters', 'सक्रिय मापदंड संख्या', currentLang)}</span>
             <span className="text-2xl font-extrabold text-white">
-              {parameters.length} Configs
+              {parameters.length} {bText('Configs', 'मापदंड', currentLang)}
             </span>
           </div>
         </div>
@@ -116,11 +112,11 @@ export const AdminModelParameters: React.FC<AdminModelParametersProps> = ({
       {/* Filter Tabs */}
       <div className="flex space-x-2 overflow-x-auto bg-white p-3 rounded-xl border border-slate-200 shadow-xs">
         {[
-          { id: 'ALL', label: 'All Parameters' },
-          { id: 'THI_HEAT_STRESS', label: 'THI & Heat Stress' },
-          { id: 'BREED_BASELINE', label: 'Breed Yield Baselines' },
-          { id: 'DUNG_WASTE', label: 'Dung & Biogas Factors' },
-          { id: 'RISK_THRESHOLD', label: 'Risk Thresholds' },
+          { id: 'ALL', en: 'All Parameters', mr: 'सर्व मापदंड' },
+          { id: 'THI_HEAT_STRESS', en: 'THI & Heat Stress', mr: 'THI व उष्णता ताण' },
+          { id: 'BREED_BASELINE', en: 'Breed Yield Baselines', mr: 'जातीनुसार उत्पादन प्रमाण' },
+          { id: 'DUNG_WASTE', en: 'Dung & Biogas Factors', mr: 'शेण व बायोगॅस घटक' },
+          { id: 'RISK_THRESHOLD', en: 'Risk Thresholds', mr: 'धोका पातळी मर्यादा' },
         ].map(cat => (
           <button
             key={cat.id}
@@ -131,7 +127,7 @@ export const AdminModelParameters: React.FC<AdminModelParametersProps> = ({
                 : 'text-slate-600 hover:bg-slate-100'
             }`}
           >
-            {cat.label}
+            {bText(cat.en, cat.mr, currentLang)}
           </button>
         ))}
       </div>
@@ -140,10 +136,10 @@ export const AdminModelParameters: React.FC<AdminModelParametersProps> = ({
       <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
         <div className="px-5 py-4 border-b border-slate-200 bg-slate-50 flex items-center justify-between">
           <h3 className="font-bold text-slate-800 text-sm">
-            Configurable Parameters ({filteredParams.length})
+            {bText(`Configurable Parameters (${filteredParams.length})`, `कॅलिब्रेशन मापदंड (${filteredParams.length})`, currentLang)}
           </h3>
           <span className="text-xs text-slate-500">
-            Click &quot;Edit Calibration&quot; to modify coefficients
+            {bText('Click "Edit" to modify coefficients', 'बदलासाठी "संपादन" वर क्लिक करा', currentLang)}
           </span>
         </div>
 
@@ -167,17 +163,17 @@ export const AdminModelParameters: React.FC<AdminModelParametersProps> = ({
                 </p>
 
                 <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-500 mt-2">
-                  <span>Range: <strong className="text-slate-700">{param.minAllowed} – {param.maxAllowed} {param.unit}</strong></span>
-                  <span>Last Updated: <strong className="text-slate-700">{param.lastUpdated}</strong></span>
+                  <span>{bText('Range:', 'मर्यादा:', currentLang)} <strong className="text-slate-700">{param.minAllowed} – {param.maxAllowed} {param.unit}</strong></span>
+                  <span>{bText('Last Updated:', 'अद्ययावत तारीख:', currentLang)} <strong className="text-slate-700">{param.lastUpdated}</strong></span>
                   {param.fieldCalibrationNotes && (
-                    <span className="italic text-indigo-700">Rationale: {param.fieldCalibrationNotes}</span>
+                    <span className="italic text-indigo-700">{bText('Rationale:', 'कारण:', currentLang)} {param.fieldCalibrationNotes}</span>
                   )}
                 </div>
               </div>
 
               <div className="flex items-center space-x-4 shrink-0">
                 <div className="text-right bg-slate-50 px-3.5 py-2 rounded-xl border border-slate-200">
-                  <span className="text-[11px] text-slate-400 block font-medium">Current Value</span>
+                  <span className="text-[11px] text-slate-400 block font-medium">{bText('Current Value', 'सध्याचे मूल्य', currentLang)}</span>
                   <span className="font-extrabold text-slate-900 text-base">
                     {param.value} <span className="text-xs font-semibold text-slate-500">{param.unit}</span>
                   </span>
@@ -188,7 +184,7 @@ export const AdminModelParameters: React.FC<AdminModelParametersProps> = ({
                   className="bg-indigo-600 hover:bg-indigo-500 text-white px-3.5 py-2 rounded-xl font-bold text-xs shadow transition flex items-center space-x-1.5"
                 >
                   <Sliders className="w-3.5 h-3.5" />
-                  <span>Edit</span>
+                  <span>{bText('Edit', 'बदला', currentLang)}</span>
                 </button>
               </div>
             </div>
@@ -201,7 +197,7 @@ export const AdminModelParameters: React.FC<AdminModelParametersProps> = ({
         <div className="px-5 py-4 border-b border-slate-200 bg-slate-50">
           <h3 className="font-bold text-slate-800 text-sm flex items-center space-x-2">
             <FileText className="w-4 h-4 text-indigo-600" />
-            <span>System & Model Audit Trail</span>
+            <span>{bText('System & Model Audit Trail', 'सिस्टम व मॉडेल ऑडिट नोंदवही', currentLang)}</span>
           </h3>
         </div>
 
@@ -226,9 +222,9 @@ export const AdminModelParameters: React.FC<AdminModelParametersProps> = ({
           <div className="bg-white rounded-2xl max-w-lg w-full shadow-2xl border border-slate-200 overflow-hidden">
             <div className="bg-indigo-900 text-white px-5 py-4 flex items-center justify-between">
               <h2 className="text-base font-bold text-white">
-                Calibrate Parameter: {editingParam.name}
+                {bText('Calibrate Parameter:', 'मापदंड कॅलिब्रेशन:', currentLang)} {editingParam.name}
               </h2>
-              <button onClick={() => setEditingParam(null)} className="text-indigo-200 hover:text-white">✕</button>
+              <button onClick={() => setEditingParam(null)} className="text-indigo-200 hover:text-white text-lg font-bold">✕</button>
             </div>
 
             <div className="p-5 space-y-4">
@@ -236,7 +232,7 @@ export const AdminModelParameters: React.FC<AdminModelParametersProps> = ({
 
               <div>
                 <label className="block text-xs font-bold text-slate-700 mb-1">
-                  New Calibrated Value ({editingParam.unit}):
+                  {bText('New Calibrated Value', 'नवीन सुधारित मूल्य', currentLang)} ({editingParam.unit}):
                 </label>
                 <input
                   type="number"
@@ -247,16 +243,18 @@ export const AdminModelParameters: React.FC<AdminModelParametersProps> = ({
                   onChange={(e) => setEditValue(Number(e.target.value))}
                   className="w-full text-sm font-bold rounded-lg border border-slate-300 p-2 focus:ring-2 focus:ring-indigo-600"
                 />
-                <span className="text-[11px] text-slate-500">Allowed range: {editingParam.minAllowed} – {editingParam.maxAllowed} {editingParam.unit}</span>
+                <span className="text-[11px] text-slate-500">
+                  {bText(`Allowed range: ${editingParam.minAllowed} – ${editingParam.maxAllowed} ${editingParam.unit}`, `मान्य मर्यादा: ${editingParam.minAllowed} – ${editingParam.maxAllowed} ${editingParam.unit}`, currentLang)}
+                </span>
               </div>
 
               <div>
                 <label className="block text-xs font-bold text-slate-700 mb-1">
-                  Scientific Rationale / Field Trial Reference:
+                  {bText('Scientific Rationale / Field Trial Reference:', 'वैज्ञानिक कारण / क्षेत्रीय चाचणी संदर्भ:', currentLang)}
                 </label>
                 <textarea
                   rows={3}
-                  placeholder="e.g. Adjusted based on Summer 2025 Nagpur field trial data on Gaolao cows..."
+                  placeholder={bText('e.g. Adjusted based on Summer 2025 Nagpur field trial data on Gaolao cows...', 'उदा. उन्हाळी चाचणी व गवळाऊ गाईंच्या नोंदीनुसार बदल...', currentLang)}
                   value={editRationale}
                   onChange={(e) => setEditRationale(e.target.value)}
                   className="w-full text-xs rounded-lg border border-slate-300 p-2"
@@ -269,14 +267,14 @@ export const AdminModelParameters: React.FC<AdminModelParametersProps> = ({
                   onClick={() => setEditingParam(null)}
                   className="px-4 py-2 text-xs font-semibold text-slate-600 hover:text-slate-900"
                 >
-                  Cancel
+                  {bText('Cancel', 'रद्द करा', currentLang)}
                 </button>
                 <button
                   type="button"
                   onClick={handleSaveEdit}
                   className="bg-indigo-600 hover:bg-indigo-500 text-white px-5 py-2 rounded-xl font-bold text-xs shadow"
                 >
-                  Save Parameter
+                  {bText('Save Parameter', 'मापदंड जतन करा', currentLang)}
                 </button>
               </div>
             </div>

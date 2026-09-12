@@ -9,6 +9,29 @@ import {
   DungProcurementRecord,
   MilkProcurementRecord
 } from '../types';
+import {
+  KATLABODI_30_HOUSEHOLDS,
+  KATLABODI_73_EXPANSION_HOUSEHOLDS,
+  KATLABODI_ALL_103_HOUSEHOLDS,
+  KATLABODI_85_ANIMALS,
+  KATLABODI_DUNG_PROCUREMENT_LOGS,
+  KATLABODI_MILK_PROCUREMENT_LOGS,
+  KATLABODI_OBSERVATIONS,
+  KATLABODI_VET_FLAGS,
+  KATLABODI_METER_READINGS
+} from './katlabodiData';
+
+export {
+  KATLABODI_30_HOUSEHOLDS,
+  KATLABODI_73_EXPANSION_HOUSEHOLDS,
+  KATLABODI_ALL_103_HOUSEHOLDS,
+  KATLABODI_85_ANIMALS,
+  KATLABODI_DUNG_PROCUREMENT_LOGS,
+  KATLABODI_MILK_PROCUREMENT_LOGS,
+  KATLABODI_OBSERVATIONS,
+  KATLABODI_VET_FLAGS,
+  KATLABODI_METER_READINGS
+};
 
 export const INITIAL_USER_PROFILES: UserProfile[] = [
   {
@@ -64,6 +87,7 @@ export const INITIAL_USER_PROFILES: UserProfile[] = [
 ];
 
 export const INITIAL_DUNG_PROCUREMENT: DungProcurementRecord[] = [
+  ...KATLABODI_DUNG_PROCUREMENT_LOGS,
   {
     id: 'DUNG-REC-001',
     villageId: 'NGP-V01',
@@ -168,6 +192,7 @@ export const INITIAL_DUNG_PROCUREMENT: DungProcurementRecord[] = [
 ];
 
 export const INITIAL_MILK_PROCUREMENT: MilkProcurementRecord[] = [
+  ...KATLABODI_MILK_PROCUREMENT_LOGS,
   {
     id: 'MILK-REC-001',
     villageId: 'NGP-V01',
@@ -241,7 +266,7 @@ export const INITIAL_MILK_PROCUREMENT: MilkProcurementRecord[] = [
 export const INITIAL_VILLAGES: Village[] = [
   {
     id: 'NGP-KTB',
-    name: 'Kathabodi',
+    name: 'Katlabodi (Kathabodi)',
     taluka: 'Katol',
     district: 'Nagpur',
     assignedShgWorkerId: 'SHG-NGP-KTB',
@@ -249,8 +274,11 @@ export const INITIAL_VILLAGES: Village[] = [
     assignedShgWorkerPhone: '+91 94221 67890',
     latitude: 21.1667,
     longitude: 78.7167,
-    totalHouseholds: 32,
-    totalAnimals: 74
+    totalHouseholds: 103, // Village scale: 103 total houses
+    totalAnimals: 85, // 85 bovines across 30 supplier homesteads
+    connectedPipedHouseholds: 30, // 30 connected initially to metered piped biogas
+    dungSupplyingHouseholds: 30, // 30 houses supply cow dung & kitchen food waste
+    plantCapacityMaxHouseholds: 80 // Plant engineered to handle 60-80 connections in Phase 2
   },
   {
     id: 'NGP-V01',
@@ -307,32 +335,7 @@ export const INITIAL_VILLAGES: Village[] = [
 ];
 
 export const INITIAL_HOUSEHOLDS: Household[] = [
-  {
-    id: 'HH-KTB-01',
-    villageId: 'NGP-KTB',
-    headName: 'Sanjay Tukaramrao Gawande',
-    headAadhaarLast4: '3819',
-    contactNumber: '+91 98224 81920',
-    address: 'Near Katol Road, Kathabodi',
-    householdSize: 5,
-    shgGroup: 'Savitribai Phule Bachat Gat',
-    notes: 'Dairy livestock keeper in Kathabodi. Supplies fresh cow dung for community biogas and milk to collection center.',
-    createdAt: '2026-06-08T08:30:00Z',
-    updatedAt: '2026-08-14T10:00:00Z'
-  },
-  {
-    id: 'HH-KTB-02',
-    villageId: 'NGP-KTB',
-    headName: 'Kavita Tai Raut',
-    headAadhaarLast4: '7721',
-    contactNumber: '+91 94221 67890',
-    address: 'Panchayat Bhavan Road, Kathabodi',
-    householdSize: 4,
-    shgGroup: 'Urjasakhi Mahila Mandal',
-    notes: 'SHG livestock facilitator in Kathabodi. Keeps 2 Gaolao cows and 1 Nagpuri buffalo.',
-    createdAt: '2026-06-10T09:00:00Z',
-    updatedAt: '2026-08-15T11:30:00Z'
-  },
+  ...KATLABODI_ALL_103_HOUSEHOLDS,
   {
     id: 'HH-00024',
     villageId: 'NGP-V01',
@@ -388,6 +391,7 @@ export const INITIAL_HOUSEHOLDS: Household[] = [
 ];
 
 export const INITIAL_ANIMALS: Animal[] = [
+  ...KATLABODI_85_ANIMALS,
   {
     id: 'COW-KTB-01',
     householdId: 'HH-KTB-01',
@@ -634,6 +638,7 @@ export const INITIAL_ANIMALS: Animal[] = [
 ];
 
 export const INITIAL_OBSERVATIONS: AnimalObservation[] = [
+  ...KATLABODI_OBSERVATIONS,
   // Gauri (COW-HH00024-01) - Normal Healthy Progression
   {
     id: 'OBS-NGP-20260715-01',
@@ -1026,6 +1031,7 @@ export const INITIAL_OBSERVATIONS: AnimalObservation[] = [
 ];
 
 export const INITIAL_VET_FLAGS: VeterinaryFlag[] = [
+  ...KATLABODI_VET_FLAGS,
   {
     id: 'FLAG-20260814-001',
     animalId: 'BUF-HH00031-01',

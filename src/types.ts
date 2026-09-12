@@ -51,6 +51,9 @@ export interface Village {
   assignedShgWorkerPhone: string;
   totalHouseholds?: number;
   totalAnimals?: number;
+  connectedPipedHouseholds?: number; // e.g. 30 in initial phase
+  dungSupplyingHouseholds?: number; // e.g. 30 in initial phase
+  plantCapacityMaxHouseholds?: number; // e.g. 60 - 80 scalable capacity
   latitude: number;
   longitude: number;
 }
@@ -66,6 +69,13 @@ export interface Household {
   householdSize: number;
   shgGroup?: string;
   notes?: string;
+  cattleCount?: number;
+  pipedGasConnected?: boolean;
+  suppliesDung?: boolean;
+  suppliesFoodWaste?: boolean;
+  dailyGrossDungKg?: number;
+  dailyStallDungKg?: number;
+  animalDetails?: string;
   createdAt: string;
   updatedAt: string;
 }
@@ -325,20 +335,44 @@ export interface MilkProcurementRecord {
 }
 
 export interface BiogasPlantFeasibility {
-  plantCapacityM3: number; // e.g. 100 m³ / day
-  dungRequiredKgPerDay: number; // e.g. 2,500 kg/day (~25 kg dung per m³ gas)
-  targetPipedHouseholds: number; // e.g. 100 households (using ~0.8-1 m³/day each)
+  plantCapacityM3: number; // e.g. 50, 100 m³ / day
+  dungRequiredKgPerDay: number; // e.g. ~25 kg dung per m³ gas
+  targetPipedHouseholds: number; // e.g. 30 households in initial phase
+  totalVillageHouses: number; // 103 houses
+  initialConnectedHouses: number; // 30 houses
+  plantDesignMaxHouses: number; // 60 - 80 scalable capacity
+  grossDungYieldKgPerDay: number; // e.g. 1,118 kg/day
+  stallRecoverableDungKgPerDay: number; // e.g. 802 kg/day
+  foodWasteKgPerDay: number; // e.g. 25-30 kg/day
+  dailyBiogasYieldM3: number; // e.g. 32.08 m³/day
   actualDungCollectedKgPerDay: number;
-  collectionEfficiencyPercent: number; // e.g. 78%
+  collectionEfficiencyPercent: number; // e.g. 80%
   pipedGasStabilityScore: number; // 0 to 100%
   gasOutputPerDayM3: number;
   lpgEquivalenceCylindersPerMonth: number;
   organicBioSlurryTonsPerMonth: number;
+  
+  // Metered Volumetric Two-Part Telescopic Tariff Metrics
+  meterFixedChargeMonthlyInr: number; // ₹50 / house
+  meterVolumetricGasRevenueInr: number; // ₹13,500
+  meterTotalGasRevenueInr: number; // ₹15,000
   monthlyRevenueGasInr: number;
-  monthlyRevenueSlurryInr: number;
-  monthlyDungProcurementCostInr: number;
-  monthlyOpexInr: number;
-  monthlyNetSurplusInr: number;
+  fomDeWateredTonsMonthly: number; // 4.0 Tonnes
+  fomPricePerTonInr: number; // ₹3,500 / Tonne
+  monthlyRevenueSlurryInr: number; // ₹14,000 from FOM sales to Citrus Orchards
+  totalMonthlyRevenueInr: number; // ₹28,500
+  
+  // Full-time Staff Salaries & Outflows (Expenses)
+  salaryLeadOperatorInr: number; // ₹14,000
+  salaryAssistantInr: number; // ₹11,000
+  maintenanceSparesInr: number; // ₹3,000
+  monthlyDungProcurementCostInr: number; // ₹0 (barter for 50% free slurry)
+  monthlyOpexInr: number; // Total Outflow ₹28,000
+  totalMonthlyExpensesInr: number; // ₹28,000
+  monthlyNetSurplusInr: number; // +₹500 / month
+  familySavingsVsLpgInr: number; // ~₹350 - ₹400 / month saved per family vs LPG
+  effectiveLpgParityDiscountPercent: number; // ~35-40% below LPG parity
+  
   paybackPeriodMonths: number;
   survivalStatus: 'THRIVING_HIGH_SURVIVAL' | 'MODERATE_VIABILITY' | 'CRITICAL_DEFICIT_RISK';
   survivalScore: number; // 0-100

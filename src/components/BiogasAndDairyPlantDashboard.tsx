@@ -554,7 +554,7 @@ export const BiogasAndDairyPlantDashboard: React.FC<BiogasAndDairyPlantDashboard
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           type: 'PLANT_SURVIVAL',
-          language: 'en',
+          language: currentLang,
           plantData: {
             plantSurvivalScore,
             totalDungCollectedKg,
