@@ -38,7 +38,6 @@ import {
 } from '../types';
 import { getTranslation, getWeatherConditionTranslation, getHeatStressCategoryTranslation, bText, tr, MARATHI_DICT } from '../services/translations';
 import { SHGOpenHouseholdCattleRegistry } from './SHGOpenHouseholdCattleRegistry';
-import { FirebaseSyncBanner } from './FirebaseSyncBanner';
 
 interface VillageDashboardProps {
   village?: Village;
@@ -239,16 +238,6 @@ export const VillageDashboard: React.FC<VillageDashboardProps> = ({
 
   return (
     <div className="space-y-6 pb-12">
-      {/* Firebase Cloud Firestore Dataset & Sync Banner */}
-      <FirebaseSyncBanner
-        villages={allVillages}
-        households={households}
-        animals={animals}
-        isFirestoreConnected={true}
-        currentLang={currentLang}
-        onDataSeeded={onDataSeeded}
-      />
-
       {/* Live Open-Meteo Weather & Thermal Comfort (THI) Advisory Banner for Village Kathabodi */}
       <div className="bg-gradient-to-br from-slate-900 via-slate-850 to-slate-900 rounded-2xl p-4 sm:p-5 border border-teal-500/30 text-white shadow-md">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">

@@ -382,7 +382,7 @@ async function startServer() {
       return fallbackGenerator();
     }
 
-    const modelsToTry = ['gemini-3.7-flash', 'gemini-2.5-flash', 'gemini-2.0-flash'];
+    const modelsToTry = ['gemini-2.5-flash', 'gemini-flash-latest', 'gemini-3.1-flash-lite'];
     for (const modelName of modelsToTry) {
       try {
         const response = await ai.models.generateContent({
